@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vedant Bajpai — ML Engineer · Full-stack</title>
+  <meta name="description" content="Vedant Bajpai — machine-learning engineer and full-stack developer with a designer's eye. Computer vision, production ML and calm, fast web products.">
+  <meta name="theme-color" content="#fbf9f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vedant Bajpai — ML Engineer · Full-stack">
+  <meta property="og:description" content="Production computer vision, FastAPI inference and Next.js products — built end to end. MetaP, DatewiseNZ, Foresee Consulting.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Custom cursor (desktop only, see js/main.js) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View ↗</span></div>
+
+  <!-- ============ 01 · IDENTITY ============ -->
+  <header class="hero" id="top" data-scene="0">
+    <div class="hero__field" aria-hidden="true">
+      <span class="blob blob--a"></span>
+      <span class="blob blob--b"></span>
+      <span class="blob blob--c"></span>
+      <span class="blob blob--d"></span>
+      <span class="blob blob--e"></span>
+    </div>
+    <svg class="hero__grain" aria-hidden="true">
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
+      <rect width="100%" height="100%" filter="url(#grain)"/>
+    </svg>
+
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="nav__mark" href="#top">Vedant<br>Bajpai</a>
+      <div class="nav__links">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#designer">Design</a>
+        <a href="#contact">Contact</a>
+        <button class="nav__menu" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      </div>
+    </nav>
+
+    <!-- Full-screen menu, opened by the two-line button (js/main.js §13) -->
+    <div class="menu" id="menu">
+      <nav class="menu__links wrap" aria-label="Menu">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#designer">Design</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/Vedant_Bajpai_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      </nav>
+    </div>
+
+    <!-- Each letter is wrapped by JS so it can rise in and turn italic on hover -->
+    <h1 class="hero__name wrap" data-split>Vedant Bajpai</h1>
+    <!-- Micro-typography: role + fields, set as type and small glyphs; text scrambles in with the name (styles: .rb-* in css/styles.css) -->
+    <div class="hero__rebus" data-rebus>
+      <p class="rb-line rb-line--role">
+        <span class="rb-pill rb-pill--fill" data-scr>ML engineer</span>
+        <svg class="rb-stack" viewBox="0 0 32 32" aria-hidden="true"><path class="rb-stack-top" d="M16 3 L29 9.5 L16 16 L3 9.5 Z"/><path d="M3 16 L16 22.5 L29 16 M3 22.5 L16 29 L29 22.5"/></svg>
+        <span data-scr>Full-stack</span>
+        <svg class="rb-pen" viewBox="0 0 36 28" aria-hidden="true"><path d="M5 23 C10 4 26 4 31 23"/><path class="rb-pen-handle" d="M5 23 L13 5 M31 23 L23 5"/><rect class="rb-fill" x="2.5" y="20.5" width="5" height="5"/><rect class="rb-fill" x="28.5" y="20.5" width="5" height="5"/><circle cx="13" cy="5" r="2.2"/><circle cx="23" cy="5" r="2.2"/></svg>
+        <span class="rb-pill rb-pill--serif" data-scr>with a designer’s eye</span>
+      </p>
+      <p class="rb-line">
+        <svg class="rb-cursor" viewBox="0 0 22 32" aria-hidden="true"><path d="M2 2 H10 M6 2 V30 M2 30 H10"/><path class="rb-fill" d="M14 12 L20 16 L14 20 Z"/></svg>
+        <span data-scr>AI engineering</span>
+        <span class="rb-pill rb-pill--fill" data-scr>ML</span>
+        <span class="rb-pill" data-scr>Deep learning</span>
+      </p>
+      <p class="rb-line">
+        <svg class="rb-eye" viewBox="0 0 40 24" aria-hidden="true"><g class="rb-lid"><path d="M2 12 C10 1 30 1 38 12 C30 23 10 23 2 12 Z"/><circle class="rb-fill" cx="20" cy="12" r="5.5"/></g></svg>
+        <span data-scr>Computer vision</span>
+        <span class="rb-burst"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50.0 0.0 L60.1 12.3 L75.0 6.7 L77.6 22.4 L93.3 25.0 L87.7 39.9 L100.0 50.0 L87.7 60.1 L93.3 75.0 L77.6 77.6 L75.0 93.3 L60.1 87.7 L50.0 100.0 L39.9 87.7 L25.0 93.3 L22.4 77.6 L6.7 75.0 L12.3 60.1 L0.0 50.0 L12.3 39.9 L6.7 25.0 L22.4 22.4 L25.0 6.7 L39.9 12.3 Z"/></svg><b data-scr>LLM</b></span>
+        <span class="rb-pill rb-pill--talk" data-scr>RAG</span>
+      </p>
+      <p class="rb-line">
+        <svg class="rb-loop" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 16 A10 10 0 1 1 20 6.8"/><path class="rb-fill" d="M17 2 L25 6 L18 11 Z"/></svg>
+        <span data-scr>Agentic AI</span>
+        <a class="rb-go" href="#work" aria-label="See the work"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M3 10 H33 M25 3 L34 10 L25 17"/></svg></a>
+        <span data-scr>shipped</span>
+        <span class="rb-bracket" data-scr>end to end</span>
+      </p>
+    </div>
+
+
+    <svg class="hero__arrow" aria-hidden="true" viewBox="0 0 14 400" preserveAspectRatio="none">
+      <line x1="7" y1="0" x2="7" y2="399" vector-effect="non-scaling-stroke"/>
+      <path d="M1 388 L7 399 L13 388" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <div class="hero__foot wrap">
+      <p class="hero__id"><span data-scene-label>Scene 01 — Ember dusk</span><br><span class="dim">New Delhi, India — Available 2026</span></p>
+      <button class="cap cap--white" data-scene-switch>Change scene</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ 02 · PROMISE ============ -->
+    <section class="wrap section">
+      <p class="eyebrow reveal">Systems that see, interfaces that ship</p>
+      <p class="intro reveal">I build machine-learning systems that watch, track and understand video — and the calm, fast, carefully designed web products that put them in people’s hands. From a segmentation engine in production to client platforms shipped across time zones, I like work where the model, the code and the look are made together.</p>
+      <div class="actions reveal">
+        <a class="cap cap--dark cap--wide" href="#contact">Let’s chat</a>
+        <a class="cap cap--outline" href="assets/Vedant_Bajpai_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      </div>
+
+      <div class="pair">
+        <figure class="reveal">
+          <!-- Replace with your own photo: assets/workspace.jpg -->
+          <div class="placeholder" style="aspect-ratio: 450 / 340"><span>[ Your workspace photo · 450×340 ]</span></div>
+          <figcaption>Plate 01 — The desk, the notebook, the GPU queue.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/plates/sheets.svg" alt="" loading="lazy" style="aspect-ratio: 450 / 340">
+          <figcaption>Plate 02 — Layers: data, model, interface.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- At a glance -->
+    <section class="wrap section--tight" aria-label="At a glance">
+      <dl class="facts reveal">
+        <div><dt>Based in</dt><dd>New Delhi, India (IST)</dd></div>
+        <div><dt>Status</dt><dd>B.Tech CSE, Bennett ’26</dd></div>
+        <div><dt>Focus</dt><dd>ML engineering · Full-stack</dd></div>
+        <div><dt>Open to</dt><dd>Full-time roles · Remote, on-site</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ 03 · PROCESS ============ -->
+    <section id="process" class="wrap section">
+      <h2 class="display reveal">Working with me is easy.</h2>
+      <div class="pause"></div>
+      <div class="proc">
+        <div class="step reveal">
+          <span class="step__num">01</span>
+          <div><p class="eyebrow">Understand the problem</p><p class="body">We start with the problem, not the model. Who uses it, what are we measuring, what does “good” look like? A short written brief we both agree on.</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step__num">02</span>
+          <div><p class="eyebrow">Design the solution</p><p class="body">Architecture and interface sketched together — data flow, model choice, the screens people will actually touch. Cheap to change while it’s still on paper.</p></div>
+        </div>
+        <div class="step step--shift reveal">
+          <span class="step__num">03</span>
+          <div><p class="eyebrow">Build the AI/ML component</p><p class="body">A working slice within days, on real data. Honest metrics — precision, recall, latency — so decisions are made on evidence, not demos.</p></div>
+        </div>
+        <div class="step step--shift reveal">
+          <span class="step__num">04</span>
+          <div><p class="eyebrow">Develop the frontend &amp; backend</p><p class="body">Typed, tested, reusable — and good to look at. FastAPI services, Next.js front ends, interfaces with real typographic care.</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step__num">05</span>
+          <div><p class="eyebrow">Integrate into a usable product</p><p class="body">Model, API and interface wired into one thing a person can use without reading the docs — loading states, edge cases and failure modes included.</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step__num">06</span>
+          <div><p class="eyebrow">Deploy &amp; maintain</p><p class="body">Deployed, monitored, documented. Then we look at the numbers together and decide what to improve next.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="wrap section--tight" aria-label="Results">
+      <div class="stats">
+        <div class="reveal"><p class="stat__num" data-count="95">95%</p><p class="body">segmentation accuracy on MetaP, in production</p></div>
+        <div class="reveal"><p class="stat__num" data-count="70">70%</p><p class="body">less manual annotation through mask propagation</p></div>
+        <div class="reveal"><p class="stat__num" data-count="35">35%</p><p class="body">lower inference latency from a rebuilt FastAPI layer</p></div>
+        <div class="reveal"><p class="stat__num">&lt;100<small>ms</small></p><p class="body">real-time gaze and anomaly detection</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · HANGING GALLERY ============ -->
+    <section id="work" class="wrap section">
+      <div class="gallery">
+        <div class="gallery__intro reveal">
+          <h2 class="heading">Selected work,<br>2025 — 2026</h2>
+          <p class="body">Production ML, client platforms and research. Built alone or inside small teams. Remote and in-studio.</p>
+          <a class="cap cap--dark" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">View GitHub</a>
+        </div>
+
+        <a class="work work--lead reveal" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener" data-cursor="View">
+          <div class="work__media" style="aspect-ratio: 4 / 3"><img src="assets/metap.webp" loading="lazy" alt="MetaP segmenting and tracking five people playing football in a garden, each outlined in a different colour, with a 'people' text prompt"></div>
+          <p class="work__meta">Sept — Dec 2025 · Sketchwave Studio · ML Engineer Intern</p>
+          <div class="work__title"><h3>MetaP — video object tracking &amp; segmentation</h3><svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26"/></svg></div>
+          <p class="work__desc">Type a prompt, get every matching object masked and tracked across 1,000+ frames a session. Temporal modelling, mask propagation and FastAPI inference in production.</p>
+        </a>
+
+        <a class="work work--datewise reveal" href="https://datewisenz.com/" target="_blank" rel="noopener" data-cursor="Visit">
+          <!-- Swap for a screenshot: assets/datewise.jpg -->
+          <div class="work__media" style="aspect-ratio: 460 / 580"><img src="assets/plates/datewize.svg" loading="lazy" alt="Abstract calendar grid with public holidays highlighted"></div>
+          <p class="work__meta">Jun — Jul 2026 · DatewiseNZ · Auckland, remote</p>
+          <div class="work__title"><h3>Working days, holidays &amp; settlement dates</h3><svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26"/></svg></div>
+          <p class="work__desc">A Next.js + TypeScript platform for New Zealand legal date maths. datewisenz.com</p>
+        </a>
+
+        <a class="work work--proctor reveal" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener" data-cursor="Code">
+          <div class="work__media" style="aspect-ratio: 600 / 460"><img src="assets/plates/proctor.svg" loading="lazy" alt="Facial landmark mesh with gaze lines"></div>
+          <p class="work__meta">Apr 2025 · Research project</p>
+          <div class="work__title"><h3>Remote proctoring &amp; behavioural anomaly detection</h3><svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26"/></svg></div>
+          <p class="work__desc">Gaze tracking and facial landmarks with OpenCV and MediaPipe. 94.6% accuracy at under 100 ms inference, evaluated on precision, recall and F1 with cross-validation.</p>
+        </a>
+
+        <a class="work work--eeg reveal" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener" data-cursor="Code">
+          <div class="work__media" style="aspect-ratio: 520 / 650"><img src="assets/plates/eeg.svg" loading="lazy" alt="Ten EEG channel traces with a highlighted burst"></div>
+          <p class="work__meta">Apr — Jun 2025 · Research project</p>
+          <div class="work__title"><h3>EEG cognitive load classification</h3><svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26"/></svg></div>
+          <p class="work__desc">10,000+ EEG samples processed with MNE, STFT and wavelet features, fed to a CNN that classifies cognitive load.</p>
+        </a>
+
+        <a class="work work--foresee reveal" href="https://foreseeconsultingservices.in/" target="_blank" rel="noopener" data-cursor="Visit">
+          <div class="work__media" style="aspect-ratio: 1917 / 932"><img src="assets/foresee.webp" alt="Foresee Consulting homepage: the headline “Connecting businesses with the right talent” in charcoal with a red script accent, beside a photo of a blue tennis court and a yellow ball" loading="lazy"></div>
+          <p class="work__meta">2026 · Foresee Consulting · Freelance</p>
+          <div class="work__title"><h3>A website for a recruiting &amp; consulting firm</h3><svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26"/></svg></div>
+          <p class="work__desc">Designed and built end to end — responsive, SEO-ready, reusable components. foreseeconsultingservices.in</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 05 · TYPOGRAPHIC PROOF ============ -->
+    <section class="wrap section proof" aria-live="polite">
+      <p class="proof__label" data-proof-label>ML Engineer Intern at</p>
+      <div class="proof__stage"><p class="proof__name" data-proof-name>Sketchwave Studio</p></div>
+    </section>
+
+    <!-- ============ 06 · THE DESIGNER SIDE ============ -->
+    <section id="designer" class="wrap section designer">
+      <div class="designer__grid">
+        <div>
+          <p class="eyebrow reveal">The designer side</p>
+          <p class="intro intro--small reveal">An engineer who sweats the kerning. I care how a thing <em>feels</em> as much as how it scores — type, spacing, motion, the quiet moment before a page loads.</p>
+        </div>
+        <ul class="designer__list reveal">
+          <li><span>01</span>Interfaces for the models I train — so the output is usable, not just accurate.</li>
+          <li><span>02</span>Client sites designed and built end to end, from type scale to deploy.</li>
+          <li><span>03</span>Creative code: generative plates, motion and small interactive details — like this page.</li>
+        </ul>
+      </div>
+      <p class="designer__hint reveal">Psst — hover the name at the top. Or press <kbd>S</kbd> to change the scene.</p>
+    </section>
+
+    <!-- ============ 07 · TOOLKIT ============ -->
+    <section class="wrap section">
+      <div class="vign">
+        <img class="reveal" src="assets/plates/still.svg" loading="lazy" alt="Still life of a sphere, a cylinder and a block on a warm grey shelf" style="aspect-ratio: 500 / 617">
+        <div class="vign__text reveal">
+          <p class="eyebrow">The toolkit</p>
+          <p class="body body--measure">Comfortable from the training loop to the deploy button. I pick the plainest tool that does the job well.</p>
+          <dl class="tools">
+            <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C++, SQL</dd></div>
+            <div><dt>ML &amp; vision</dt><dd>Deep learning, CNNs, OpenCV, MediaPipe, scikit-learn, time-series, NLP</dd></div>
+            <div><dt>Generative AI</dt><dd>LLMs, AI agents, agentic workflows, prompt engineering</dd></div>
+            <div><dt>Web</dt><dd>React, Next.js, FastAPI, REST, PostgreSQL</dd></div>
+            <div><dt>Design</dt><dd>Interface design, typography, motion, responsive systems</dd></div>
+            <div><dt>Data</dt><dd>Pandas, NumPy, Statsmodels, MNE, feature engineering, evaluation</dd></div>
+            <div><dt>Shipping</dt><dd>Git, GitHub, model deployment, real-time inference</dd></div>
+          </dl>
+          <a class="cap cap--dark" href="assets/Vedant_Bajpai_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 08 · CLOSING ============ -->
+  <footer id="contact" class="closing">
+    <div class="wrap">
+      <p class="eyebrow">Hiring for ML or full-stack?</p>
+      <p class="closing__copy">I’m looking for full-time ML engineering and full-stack roles — remote or on-site. Send me the role and the problem behind it; I usually reply within a day. <a class="cap cap--light" href="mailto:vedantbajpai007@gmail.com">Write to me</a></p>
+
+      <div class="closing__grid">
+        <figure>
+          <!-- Replace with your portrait: assets/portrait.jpg -->
+          <div class="placeholder placeholder--dark" style="aspect-ratio: 349 / 465"><span>[ Your portrait · 349×465 ]</span></div>
+          <figcaption>Vedant, somewhere between a notebook and a deploy.</figcaption>
+        </figure>
+
+        <div class="closing__utils">
+          <div class="signup">
+            <p class="signup__label">Email me directly</p>
+            <div class="signup__row">
+              <a class="signup__email" href="mailto:vedantbajpai007@gmail.com">vedantbajpai007@gmail.com</a>
+              <button type="button" data-copy="vedantbajpai007@gmail.com">Copy</button>
+            </div>
+          </div>
+
+          <div class="util">
+            <div>
+              <p class="label">Contact</p>
+              <p><a class="ulink" href="mailto:vedantbajpai007@gmail.com">vedantbajpai007@gmail.com</a><br>New Delhi, India<br><span data-clock>IST · UTC+5:30</span></p>
+            </div>
+            <div>
+              <p class="label">Elsewhere</p>
+              <p><a class="ulink" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">GitHub</a><br><a class="ulink" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><br><a class="ulink" href="https://datewisenz.com/" target="_blank" rel="noopener">datewisenz.com</a><br><a class="ulink" href="https://foreseeconsultingservices.in/" target="_blank" rel="noopener">foreseeconsultingservices.in</a></p>
+            </div>
+            <div>
+              <p class="label">Education</p>
+              <p>B.Tech, Computer Science<br>Bennett University<br>2022 — 2026</p>
+            </div>
+          </div>
+
+          <p class="copyright">© <span data-year>2026</span> Vedant Bajpai. Designed &amp; built by me, in New Delhi.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Background music toggle (shown after the first scroll, see js/main.js §10) -->
+  <button class="sound" type="button" data-sound aria-label="Background music" aria-pressed="false" data-state="paused">
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound__text">Sound off</span>
+  </button>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
