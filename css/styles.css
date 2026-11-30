@@ -1735,21 +1735,33 @@ kbd {
   }
 
   .hero {
-    height: 100svh;
-    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    padding-top: 92px;
+    padding-bottom: 24px;
   }
 
   .hero__name {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
     white-space: normal;
-    font-size: 25vw;
-    line-height: .86;
-    top: 96px;
+    font-size: clamp(54px, 19vw, 96px);
+    line-height: .9;
+    margin-top: 8px;
   }
 
   .hero__role {
+    position: relative;
+    top: auto;
     white-space: normal;
     width: 90%;
-    top: calc(120px + 44vw);
   }
 
   .proof__stage {
@@ -1788,16 +1800,47 @@ kbd {
   }
 
   .hero__rebus {
-    --rb: 13px;
-    top: calc(118px + 44vw);
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    --rb: 12px;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .rb-line {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
   }
 
   .hero__tap {
-    top: calc(106px + 43.5vw);
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    margin: 22px 0 18px;
   }
 
   .hero__arrow {
-    top: calc(290px + 44vw);
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    height: 48px;
+    margin: 24px auto 18px;
+    flex-shrink: 0;
+  }
+
+  .hero__foot {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
   }
 
   .sound {
