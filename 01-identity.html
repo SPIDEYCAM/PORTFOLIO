@@ -1,20 +1,30 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>01 · Identity — Vedant Bajpai</title>
-  <meta name="description" content="Vedant Bajpai — machine-learning engineer and full-stack developer with a designer's eye. Computer vision, production ML and calm, fast web products.">
+  <meta name="description"
+    content="Vedant Bajpai — machine-learning engineer and full-stack developer with a designer's eye. Computer vision, production ML and calm, fast web products.">
   <meta name="theme-color" content="#fbf9f3">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="css/styles.css">
-  <style>.nav { top: 41px; }</style>
+  <style>
+    .nav {
+      top: 41px;
+    }
+  </style>
 </head>
+
 <body>
 
-  <nav aria-label="Study pages" style="position:sticky;top:0;z-index:999;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;background:#1e1e1e;color:#fbf9f3;font-family:'IBM Plex Mono',monospace;font-size:12px;border-bottom:1px solid rgba(251,249,243,.14);">
+  <nav aria-label="Study pages"
+    style="position:sticky;top:0;z-index:999;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;background:#1e1e1e;color:#fbf9f3;font-family:'IBM Plex Mono',monospace;font-size:12px;border-bottom:1px solid rgba(251,249,243,.14);">
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
       <a href="index.html" style="color:#fbf9f3;text-decoration:none;opacity:.75;">Full Page</a>
       <span style="opacity:.35;">|</span>
@@ -45,8 +55,11 @@
       <span class="blob blob--e"></span>
     </div>
     <svg class="hero__grain" aria-hidden="true">
-      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
-      <rect width="100%" height="100%" filter="url(#grain)"/>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain)" />
     </svg>
 
     <nav class="nav wrap" aria-label="Primary">
@@ -56,7 +69,8 @@
         <a href="#process">Process</a>
         <a href="#designer">Design</a>
         <a href="#contact">Contact</a>
-        <button class="nav__menu" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+        <button class="nav__menu" aria-label="Open menu" aria-expanded="false"
+          aria-controls="menu"><span></span><span></span></button>
       </div>
     </nav>
 
@@ -73,31 +87,58 @@
 
     <!-- Each letter is wrapped by JS so it can rise in and turn italic on hover -->
     <h1 class="hero__name wrap" data-split>Vedant Bajpai</h1>
+    <span class="hero__tap" data-tap>Tap</span>
     <!-- Micro-typography: role + fields, set as type and small glyphs; text scrambles in with the name (styles: .rb-* in css/styles.css) -->
     <div class="hero__rebus" data-rebus>
       <p class="rb-line rb-line--role">
         <span class="rb-pill rb-pill--fill" data-scr>ML engineer</span>
-        <svg class="rb-stack" viewBox="0 0 32 32" aria-hidden="true"><path class="rb-stack-top" d="M16 3 L29 9.5 L16 16 L3 9.5 Z"/><path d="M3 16 L16 22.5 L29 16 M3 22.5 L16 29 L29 22.5"/></svg>
+        <svg class="rb-stack" viewBox="0 0 32 32" aria-hidden="true">
+          <path class="rb-stack-top" d="M16 3 L29 9.5 L16 16 L3 9.5 Z" />
+          <path d="M3 16 L16 22.5 L29 16 M3 22.5 L16 29 L29 22.5" />
+        </svg>
         <span data-scr>Full-stack</span>
-        <svg class="rb-pen" viewBox="0 0 36 28" aria-hidden="true"><path d="M5 23 C10 4 26 4 31 23"/><path class="rb-pen-handle" d="M5 23 L13 5 M31 23 L23 5"/><rect class="rb-fill" x="2.5" y="20.5" width="5" height="5"/><rect class="rb-fill" x="28.5" y="20.5" width="5" height="5"/><circle cx="13" cy="5" r="2.2"/><circle cx="23" cy="5" r="2.2"/></svg>
+        <svg class="rb-pen" viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M5 23 C10 4 26 4 31 23" />
+          <path class="rb-pen-handle" d="M5 23 L13 5 M31 23 L23 5" />
+          <rect class="rb-fill" x="2.5" y="20.5" width="5" height="5" />
+          <rect class="rb-fill" x="28.5" y="20.5" width="5" height="5" />
+          <circle cx="13" cy="5" r="2.2" />
+          <circle cx="23" cy="5" r="2.2" />
+        </svg>
         <span class="rb-pill rb-pill--serif" data-scr>with a designer’s eye</span>
       </p>
       <p class="rb-line">
-        <svg class="rb-cursor" viewBox="0 0 22 32" aria-hidden="true"><path d="M2 2 H10 M6 2 V30 M2 30 H10"/><path class="rb-fill" d="M14 12 L20 16 L14 20 Z"/></svg>
+        <svg class="rb-cursor" viewBox="0 0 22 32" aria-hidden="true">
+          <path d="M2 2 H10 M6 2 V30 M2 30 H10" />
+          <path class="rb-fill" d="M14 12 L20 16 L14 20 Z" />
+        </svg>
         <span data-scr>AI engineering</span>
         <span class="rb-pill rb-pill--fill" data-scr>ML</span>
         <span class="rb-pill" data-scr>Deep learning</span>
       </p>
       <p class="rb-line">
-        <svg class="rb-eye" viewBox="0 0 40 24" aria-hidden="true"><g class="rb-lid"><path d="M2 12 C10 1 30 1 38 12 C30 23 10 23 2 12 Z"/><circle class="rb-fill" cx="20" cy="12" r="5.5"/></g></svg>
+        <svg class="rb-eye" viewBox="0 0 40 24" aria-hidden="true">
+          <g class="rb-lid">
+            <path d="M2 12 C10 1 30 1 38 12 C30 23 10 23 2 12 Z" />
+            <circle class="rb-fill" cx="20" cy="12" r="5.5" />
+          </g>
+        </svg>
         <span data-scr>Computer vision</span>
-        <span class="rb-burst"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50.0 0.0 L60.1 12.3 L75.0 6.7 L77.6 22.4 L93.3 25.0 L87.7 39.9 L100.0 50.0 L87.7 60.1 L93.3 75.0 L77.6 77.6 L75.0 93.3 L60.1 87.7 L50.0 100.0 L39.9 87.7 L25.0 93.3 L22.4 77.6 L6.7 75.0 L12.3 60.1 L0.0 50.0 L12.3 39.9 L6.7 25.0 L22.4 22.4 L25.0 6.7 L39.9 12.3 Z"/></svg><b data-scr>LLM</b></span>
+        <span class="rb-burst"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M50.0 0.0 L60.1 12.3 L75.0 6.7 L77.6 22.4 L93.3 25.0 L87.7 39.9 L100.0 50.0 L87.7 60.1 L93.3 75.0 L77.6 77.6 L75.0 93.3 L60.1 87.7 L50.0 100.0 L39.9 87.7 L25.0 93.3 L22.4 77.6 L6.7 75.0 L12.3 60.1 L0.0 50.0 L12.3 39.9 L6.7 25.0 L22.4 22.4 L25.0 6.7 L39.9 12.3 Z" />
+          </svg><b data-scr>LLM</b></span>
         <span class="rb-pill rb-pill--talk" data-scr>RAG</span>
       </p>
       <p class="rb-line">
-        <svg class="rb-loop" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 16 A10 10 0 1 1 20 6.8"/><path class="rb-fill" d="M17 2 L25 6 L18 11 Z"/></svg>
+        <svg class="rb-loop" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M26 16 A10 10 0 1 1 20 6.8" />
+          <path class="rb-fill" d="M17 2 L25 6 L18 11 Z" />
+        </svg>
         <span data-scr>Agentic AI</span>
-        <a class="rb-go" href="#work" aria-label="See the work"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M3 10 H33 M25 3 L34 10 L25 17"/></svg></a>
+        <a class="rb-go" href="#work" aria-label="See the work"><svg viewBox="0 0 40 20" aria-hidden="true">
+            <path d="M3 10 H33 M25 3 L34 10 L25 17" />
+          </svg></a>
         <span data-scr>shipped</span>
         <span class="rb-bracket" data-scr>end to end</span>
       </p>
@@ -105,12 +146,13 @@
 
 
     <svg class="hero__arrow" aria-hidden="true" viewBox="0 0 14 400" preserveAspectRatio="none">
-      <line x1="7" y1="0" x2="7" y2="399" vector-effect="non-scaling-stroke"/>
-      <path d="M1 388 L7 399 L13 388" vector-effect="non-scaling-stroke"/>
+      <line x1="7" y1="0" x2="7" y2="399" vector-effect="non-scaling-stroke" />
+      <path d="M1 388 L7 399 L13 388" vector-effect="non-scaling-stroke" />
     </svg>
 
     <div class="hero__foot wrap">
-      <p class="hero__id"><span data-scene-label>Scene 01 — Ember dusk</span><br><span class="dim">New Delhi, India — Available 2026</span></p>
+      <p class="hero__id"><span data-scene-label>Scene 01 — Ember dusk</span><br><span class="dim">New Delhi, India —
+          Available 2026</span></p>
       <button class="cap cap--white" data-scene-switch>Change scene</button>
     </div>
   </header>
@@ -124,4 +166,5 @@
 
   <script src="js/main.js" defer></script>
 </body>
+
 </html>

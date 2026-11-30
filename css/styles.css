@@ -868,6 +868,43 @@ dt {
   white-space: nowrap;
 }
 
+/* Subtle "TAP" word centered in the gap between name and micrographics */
+.hero__tap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(206px, 26.2vw, 386px);
+  transform: translateY(-50%);
+  z-index: 2;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--reverse);
+  cursor: pointer;
+  user-select: none;
+  animation: tap-pulse 2.2s ease-in-out infinite;
+  transition: opacity .45s var(--ease-out);
+}
+
+.hero__tap.is-gone {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+@keyframes tap-pulse {
+  0%, 100% {
+    opacity: .22;
+    text-shadow: none;
+  }
+  50% {
+    opacity: .95;
+    text-shadow: 0 0 12px rgba(255, 255, 255, .45);
+  }
+}
+
 .hero__role {
   position: absolute;
   left: 50%;
@@ -1753,6 +1790,10 @@ kbd {
   .hero__rebus {
     --rb: 13px;
     top: calc(118px + 44vw);
+  }
+
+  .hero__tap {
+    top: calc(106px + 43.5vw);
   }
 
   .hero__arrow {

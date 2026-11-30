@@ -332,16 +332,18 @@
      sound starts (or after 450 ms if the audio is slow / blocked, so nothing waits on it).
      If the browser blocked the sound, the visitor's first tap on an empty part of the hero
      replays the scramble with the sound — once — so they still get it in sync. */
+  const tapHint = document.querySelector('[data-tap]');
+  const hideTap = () => tapHint?.classList.add('is-gone');
   let introPlayed = false;
   let introBlocked = false;
   let replayed = false;
   const introThenSettle = () => {
     let fired = false;
     const go = () => { if (!fired) { fired = true; scrambleSettle(SCRAMBLE_MS); } };
-    if (!intro || muted()) { go(); return; }
+    if (!intro || muted()) { hideTap(); go(); return; }
     intro.currentTime = 0;
     intro.play()
-      .then(() => { introPlayed = true; go(); })
+      .then(() => { introPlayed = true; hideTap(); go(); })
       .catch((err) => { if (err && err.name === 'NotAllowedError') introBlocked = true; go(); });
     setTimeout(go, 450);
   };
@@ -361,6 +363,7 @@
       // Never react to clicks on links or buttons (e.g. "Résumé") — only neutral taps/keys
       const onControl = e.target instanceof Element && e.target.closest('a, button, input, label');
       if (onControl || muted()) return;
+      hideTap();
       if (introBlocked && !introPlayed && !replayed && window.scrollY < hero.offsetHeight * 0.4) {
         replayed = true;
         intro.currentTime = 0;
