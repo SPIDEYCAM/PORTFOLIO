@@ -23,6 +23,17 @@
 
 <body>
 
+  <!-- Smoke loader that flows into Ember dusk (Scene 01) -->
+  <div class="loader" data-loader>
+    <div class="loader__smoke" aria-hidden="true">
+      <span class="loader__plume loader__plume--a"></span>
+      <span class="loader__plume loader__plume--b"></span>
+      <span class="loader__plume loader__plume--c"></span>
+      <span class="loader__plume loader__plume--d"></span>
+    </div>
+    <span class="loader__tap" data-tap>Tap</span>
+  </div>
+
   <!-- Custom cursor (desktop only, see js/main.js) -->
   <div class="cursor" aria-hidden="true"><span class="cursor__label">View ↗</span></div>
 
@@ -68,7 +79,6 @@
 
     <!-- Each letter is wrapped by JS so it can rise in and turn italic on hover -->
     <h1 class="hero__name wrap" data-split>Vedant Bajpai</h1>
-    <span class="hero__tap" data-tap>Tap</span>
     <!-- Micro-typography: role + fields, set as type and small glyphs; text scrambles in with the name (styles: .rb-* in css/styles.css) -->
     <div class="hero__rebus" data-rebus>
       <p class="rb-line rb-line--role">
@@ -143,9 +153,12 @@
     <!-- ============ 02 · PROMISE ============ -->
     <section class="wrap section">
       <p class="eyebrow reveal">Systems that see, interfaces that ship</p>
-      <p class="intro reveal">I build machine-learning systems that watch, track and understand video — and the calm,
-        fast, carefully designed web products that put them in people’s hands. From a segmentation engine in production
-        to client platforms shipped across time zones, I like work where the model, the code and the look are made
+      <p class="intro reveal">I build <span class="hl">machine-learning systems</span> that watch, track and understand
+        video — and the <span class="hl">calm,
+          fast, carefully designed web products</span> that put them in people’s hands. From a <span
+          class="hl">segmentation engine in production</span>
+        to <span class="hl">client platforms shipped across time zones</span>, I like work where <span class="hl">the
+          model, the code and the look</span> are made
         together.</p>
       <div class="actions reveal">
         <a class="cap cap--dark cap--wide" href="#contact">Let’s chat</a>
@@ -276,35 +289,69 @@
           <a class="cap cap--dark" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">View GitHub</a>
         </div>
 
-        <a class="work work--lead reveal" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener"
+        <a class="work work--datewise work--company reveal" href="https://datewisenz.com/" target="_blank" rel="noopener">
+          <div class="dw-stage" data-datewise-stage style="aspect-ratio: 1917 / 760">
+            <div class="dw-canvas" data-datewise-canvas>
+              <div class="dw-main" data-datewise-main>
+                <img src="assets/datewisenz/datewise1.png" alt="DatewiseNZ home interface">
+              </div>
+              <div class="dw-float" data-datewise-float aria-hidden="true">
+                <img class="is-active" src="assets/datewisenz/datewise2.png" alt="">
+                <img src="assets/datewisenz/datewise3.png" loading="lazy" alt="">
+                <img src="assets/datewisenz/datewise4.png" loading="lazy" alt="">
+                <img src="assets/datewisenz/datewise5.png" loading="lazy" alt="">
+                <img src="assets/datewisenz/datewise6.png" loading="lazy" alt="">
+              </div>
+            </div>
+          </div>
+          <p class="work__meta">Jun — Jul 2026 · Auckland, remote</p>
+          <div class="work__title">
+            <h3>DatewiseNZ</h3><svg class="ne" viewBox="0 0 40 40"
+              aria-hidden="true">
+              <path d="M10 30 L30 10 M14 10 H30 V26" />
+            </svg>
+          </div>
+          <p class="work__desc">Working days, holidays &amp; settlement dates — a Next.js + TypeScript platform for New Zealand legal date maths. datewisenz.com</p>
+        </a>
+
+        <a class="work work--foresee work--company reveal" href="https://foreseeconsultingservices.in/" target="_blank" rel="noopener">
+          <div class="dw-stage" data-window-deck style="aspect-ratio: 1917 / 932">
+            <div class="dw-canvas" data-datewise-canvas>
+              <div class="dw-main" data-datewise-main>
+                <img src="assets/foresee.webp"
+                  alt="Foresee Consulting homepage: the headline “Connecting businesses with the right talent” in charcoal with a red script accent, beside a photo of a blue tennis court and a yellow ball"
+                  loading="lazy">
+              </div>
+              <div class="dw-float" data-datewise-float aria-hidden="true">
+                <video src="assets/forsee/Screen%20Recording%202026-12-02%20011921.mp4" muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+          </div>
+          <p class="work__meta">2026 · Freelance</p>
+          <div class="work__title">
+            <h3>Foresee Consulting</h3><svg class="ne" viewBox="0 0 40 40"
+              aria-hidden="true">
+              <path d="M10 30 L30 10 M14 10 H30 V26" />
+            </svg>
+          </div>
+          <p class="work__desc">A website for a recruiting &amp; consulting firm — designed and built end to end, responsive, SEO-ready, reusable components.
+            foreseeconsultingservices.in</p>
+        </a>
+
+        <a class="work work--lead work--company reveal" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener"
           data-cursor="View">
           <div class="work__media" style="aspect-ratio: 4 / 3"><img src="assets/metap.webp" loading="lazy"
               alt="MetaP segmenting and tracking five people playing football in a garden, each outlined in a different colour, with a 'people' text prompt">
           </div>
-          <p class="work__meta">Sept — Dec 2025 · Sketchwave Studio · ML Engineer Intern</p>
+          <p class="work__meta">Sept — Dec 2025 · ML Engineer Intern</p>
           <div class="work__title">
-            <h3>MetaP — video object tracking &amp; segmentation</h3><svg class="ne" viewBox="0 0 40 40"
+            <h3>Sketchwave Studio</h3><svg class="ne" viewBox="0 0 40 40"
               aria-hidden="true">
               <path d="M10 30 L30 10 M14 10 H30 V26" />
             </svg>
           </div>
-          <p class="work__desc">Type a prompt, get every matching object masked and tracked across 1,000+ frames a
+          <p class="work__desc">MetaP — video object tracking &amp; segmentation. Type a prompt, get every matching object masked and tracked across 1,000+ frames a
             session. Temporal modelling, mask propagation and FastAPI inference in production.</p>
-        </a>
-
-        <a class="work work--datewise reveal" href="https://datewisenz.com/" target="_blank" rel="noopener"
-          data-cursor="Visit">
-          <!-- Swap for a screenshot: assets/datewise.jpg -->
-          <div class="work__media" style="aspect-ratio: 460 / 580"><img src="assets/plates/datewize.svg" loading="lazy"
-              alt="Abstract calendar grid with public holidays highlighted"></div>
-          <p class="work__meta">Jun — Jul 2026 · DatewiseNZ · Auckland, remote</p>
-          <div class="work__title">
-            <h3>Working days, holidays &amp; settlement dates</h3><svg class="ne" viewBox="0 0 40 40"
-              aria-hidden="true">
-              <path d="M10 30 L30 10 M14 10 H30 V26" />
-            </svg>
-          </div>
-          <p class="work__desc">A Next.js + TypeScript platform for New Zealand legal date maths. datewisenz.com</p>
         </a>
 
         <a class="work work--proctor reveal" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener"
@@ -334,22 +381,6 @@
           </div>
           <p class="work__desc">10,000+ EEG samples processed with MNE, STFT and wavelet features, fed to a CNN that
             classifies cognitive load.</p>
-        </a>
-
-        <a class="work work--foresee reveal" href="https://foreseeconsultingservices.in/" target="_blank" rel="noopener"
-          data-cursor="Visit">
-          <div class="work__media" style="aspect-ratio: 1917 / 932"><img src="assets/foresee.webp"
-              alt="Foresee Consulting homepage: the headline “Connecting businesses with the right talent” in charcoal with a red script accent, beside a photo of a blue tennis court and a yellow ball"
-              loading="lazy"></div>
-          <p class="work__meta">2026 · Foresee Consulting · Freelance</p>
-          <div class="work__title">
-            <h3>A website for a recruiting &amp; consulting firm</h3><svg class="ne" viewBox="0 0 40 40"
-              aria-hidden="true">
-              <path d="M10 30 L30 10 M14 10 H30 V26" />
-            </svg>
-          </div>
-          <p class="work__desc">Designed and built end to end — responsive, SEO-ready, reusable components.
-            foreseeconsultingservices.in</p>
         </a>
       </div>
     </section>
@@ -486,6 +517,7 @@
     <span class="sound__text">Sound off</span>
   </button>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 

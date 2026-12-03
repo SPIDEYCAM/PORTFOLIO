@@ -23,6 +23,17 @@
 
 <body>
 
+  <!-- Smoke loader that flows into Ember dusk (Scene 01) -->
+  <div class="loader" data-loader>
+    <div class="loader__smoke" aria-hidden="true">
+      <span class="loader__plume loader__plume--a"></span>
+      <span class="loader__plume loader__plume--b"></span>
+      <span class="loader__plume loader__plume--c"></span>
+      <span class="loader__plume loader__plume--d"></span>
+    </div>
+    <span class="loader__tap" data-tap>Tap</span>
+  </div>
+
   <nav aria-label="Study pages"
     style="position:sticky;top:0;z-index:999;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;background:#1e1e1e;color:#fbf9f3;font-family:'IBM Plex Mono',monospace;font-size:12px;border-bottom:1px solid rgba(251,249,243,.14);">
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
@@ -87,7 +98,6 @@
 
     <!-- Each letter is wrapped by JS so it can rise in and turn italic on hover -->
     <h1 class="hero__name wrap" data-split>Vedant Bajpai</h1>
-    <span class="hero__tap" data-tap>Tap</span>
     <!-- Micro-typography: role + fields, set as type and small glyphs; text scrambles in with the name (styles: .rb-* in css/styles.css) -->
     <div class="hero__rebus" data-rebus>
       <p class="rb-line rb-line--role">

@@ -83,6 +83,153 @@ p {
   color: var(--canvas);
 }
 
+/* ==========================================================
+   SMOKE LOADER (flows into Scene 01 — Ember dusk)
+   ========================================================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #231818;
+  cursor: pointer;
+  animation: ember-warm 1.6s cubic-bezier(.22, 1, .36, 1) forwards;
+  transition: opacity 1.1s cubic-bezier(.22, 1, .36, 1), visibility 1.1s;
+}
+
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__smoke {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+}
+
+.loader__plume {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.loader__plume--a {
+  background:
+    radial-gradient(130% 110% at 15% 20%, rgba(184, 87, 63, .65) 0%, transparent 62%),
+    radial-gradient(130% 110% at 88% 25%, rgba(111, 79, 110, .62) 0%, transparent 64%);
+  animation: smoke-flow-a 12s ease-in-out infinite alternate;
+}
+
+.loader__plume--b {
+  background:
+    radial-gradient(120% 95% at 35% 88%, rgba(215, 155, 92, .52) 0%, transparent 62%),
+    radial-gradient(140% 65% at 50% 4%, rgba(232, 216, 196, .34) 0%, transparent 58%);
+  animation: smoke-flow-b 15s ease-in-out infinite alternate;
+}
+
+.loader__plume--c,
+.loader__plume--d {
+  display: none;
+}
+
+.loader__tap {
+  position: relative;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--reverse);
+  user-select: none;
+  opacity: 0;
+  transition: opacity .6s var(--ease-out);
+}
+
+.loader.is-ready .loader__tap {
+  animation: tap-pulse 2.2s ease-in-out infinite;
+}
+
+.loader.is-done .loader__tap {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes ember-warm {
+  from {
+    background: #231818;
+  }
+
+  to {
+    background: #4b3434;
+  }
+}
+
+@keyframes smoke-flow-a {
+  0% {
+    transform: translate3d(-4%, 6%, 0) scale(.94);
+    opacity: .75;
+  }
+
+  100% {
+    transform: translate3d(6%, -6%, 0) scale(1.08);
+    opacity: .92;
+  }
+}
+
+@keyframes smoke-flow-b {
+  0% {
+    transform: translate3d(5%, -4%, 0) scale(.96);
+    opacity: .7;
+  }
+
+  100% {
+    transform: translate3d(-6%, 5%, 0) scale(1.08);
+    opacity: .88;
+  }
+}
+
+@keyframes smoke-flow-c {
+  0% {
+    transform: translate3d(-3%, 8%, 0) scale(.92);
+    opacity: .65;
+  }
+
+  100% {
+    transform: translate3d(5%, -5%, 0) scale(1.06);
+    opacity: .85;
+  }
+}
+
+@keyframes smoke-flow-d {
+  0% {
+    transform: translate3d(0, 4%, 0) scale(.96);
+    opacity: .55;
+  }
+
+  100% {
+    transform: translate3d(0, -4%, 0) scale(1.05);
+    opacity: .78;
+  }
+}
+
+@keyframes tap-pulse {
+
+  0%,
+  100% {
+    opacity: .2;
+    text-shadow: none;
+  }
+
+  50% {
+    opacity: .95;
+    text-shadow: 0 0 12px rgba(255, 255, 255, .45);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -138,6 +285,10 @@ dt {
 .intro em,
 .hero__role em {
   font-style: italic;
+}
+
+.intro .hl {
+  color: #6e1825;
 }
 
 /* Micro-typography under the role line: mono caps set with pills, a starburst and tiny glyphs */
@@ -868,42 +1019,7 @@ dt {
   white-space: nowrap;
 }
 
-/* Subtle "TAP" word centered in the gap between name and micrographics */
-.hero__tap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: clamp(206px, 26.2vw, 386px);
-  transform: translateY(-50%);
-  z-index: 2;
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: var(--reverse);
-  cursor: pointer;
-  user-select: none;
-  animation: tap-pulse 2.2s ease-in-out infinite;
-  transition: opacity .45s var(--ease-out);
-}
 
-.hero__tap.is-gone {
-  opacity: 0;
-  pointer-events: none;
-  animation: none;
-}
-
-@keyframes tap-pulse {
-  0%, 100% {
-    opacity: .22;
-    text-shadow: none;
-  }
-  50% {
-    opacity: .95;
-    text-shadow: 0 0 12px rgba(255, 255, 255, .45);
-  }
-}
 
 .hero__role {
   position: absolute;
@@ -1167,6 +1283,7 @@ dt {
 
 .gallery__intro {
   grid-column: 1 / span 3;
+  grid-row: 1;
   padding-right: 32px;
 }
 
@@ -1181,28 +1298,34 @@ dt {
   color: var(--ink);
 }
 
-.work--lead {
-  grid-column: 6 / span 7;
-}
-
 .work--datewise {
-  grid-column: 2 / span 4;
-  margin-top: -300px;
-}
-
-.work--proctor {
-  grid-column: 7 / span 6;
-  margin-top: 140px;
-}
-
-.work--eeg {
-  grid-column: 1 / span 4;
-  margin-top: 120px;
+  grid-column: 5 / span 8;
+  grid-row: 1;
+  margin-top: 0;
 }
 
 .work--foresee {
-  grid-column: 7 / span 5;
-  margin-top: 260px;
+  grid-column: 1 / span 6;
+  grid-row: 2;
+  margin-top: 90px;
+}
+
+.work--lead {
+  grid-column: 8 / span 5;
+  grid-row: 2;
+  margin-top: 190px;
+}
+
+.work--proctor {
+  grid-column: 2 / span 4;
+  grid-row: 3;
+  margin-top: 110px;
+}
+
+.work--eeg {
+  grid-column: 8 / span 3;
+  grid-row: 3;
+  margin-top: 160px;
 }
 
 .work__media {
@@ -1218,6 +1341,88 @@ dt {
 
 .work:hover .work__media img {
   transform: scale(1.03);
+}
+
+/* DATEWISE — Interactive Desktop Window Showcase (borderless, no frames) */
+.dw-stage {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.dw-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.dw-main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.dw-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+}
+
+.dw-float {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 34%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.dw-float img,
+.dw-float video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+}
+
+.dw-float video {
+  opacity: 1;
+  object-fit: contain;
+}
+
+.dw-float img.is-active {
+  opacity: 1;
+}
+
+@media (max-width: 800px),
+(hover: none),
+(pointer: coarse) {
+  .dw-stage {
+    overflow: hidden;
+  }
+
+  .dw-float {
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    width: 54%;
+    opacity: 1;
+    transform: translate(-50%, -50%) !important;
+  }
 }
 
 .work__meta {
@@ -1236,9 +1441,13 @@ dt {
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 36px;
-  line-height: 1;
+  font-size: 28px;
+  line-height: 1.04;
   letter-spacing: -0.025em;
+}
+
+.work--company .work__title h3 {
+  font-size: clamp(36px, 3.6vw, 48px);
 }
 
 .work__desc {
@@ -1550,7 +1759,7 @@ kbd {
   pointer-events: none;
   mix-blend-mode: difference;
   display: none;
-  transition: width .5s var(--ease-out), height .5s var(--ease-out), margin .5s var(--ease-out), background-color .3s;
+  transition: width .5s var(--ease-out), height .5s var(--ease-out), margin .5s var(--ease-out), background-color .3s, opacity .2s var(--ease-out);
 }
 
 .cursor__label {
@@ -1577,6 +1786,10 @@ kbd {
 
 .cursor.is-view .cursor__label {
   opacity: 1;
+}
+
+.cursor.is-hidden {
+  opacity: 0;
 }
 
 @media (pointer: fine) {
@@ -1698,6 +1911,10 @@ kbd {
     transform: none;
   }
 
+  .loader {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
@@ -1776,8 +1993,18 @@ kbd {
 
   .gallery>* {
     grid-column: 1 / -1 !important;
+    grid-row: auto !important;
     margin-top: 0 !important;
     margin-bottom: 56px;
+  }
+
+  .work--company .work__title h3 {
+    font-size: 32px;
+  }
+
+  .work__title .ne {
+    width: 30px;
+    height: 30px;
   }
 
   .pair,
@@ -1813,15 +2040,6 @@ kbd {
     flex-wrap: wrap;
     justify-content: center;
     row-gap: 8px;
-  }
-
-  .hero__tap {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    transform: none;
-    margin: 22px 0 18px;
   }
 
   .hero__arrow {

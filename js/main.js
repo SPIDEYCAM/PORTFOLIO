@@ -349,26 +349,52 @@
   };
 
   if (intro) {
-    // Fonts must be in before the scramble measures widths — but never wait more than 500 ms
+    // 1. Wait for fonts/page to finish loading smoothly while smoke flows
+    // 2. Show "Tap" on the Ember dusk smoke (nothing else yet)
+    // 3. Once tapped, dissolve smoke + play intro.mp3 + scramble name & micrographics ONCE in sync
+    const loader = document.querySelector('[data-loader]');
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 500))]).then(() => {
-      scrambleStart();                            // letters start cycling straight away
-      introThenSettle();                          // and settle with the sound
+    const pageReady = document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise((r) => window.addEventListener('load', r, { once: true }));
+    const minLoader = loader && !reduceMotion ? new Promise((r) => setTimeout(r, 950)) : Promise.resolve();
+
+    let entered = false;
+    const enterSite = () => {
+      if (entered) return;
+      entered = true;
+      if (loader) {
+        loader.classList.add('is-done');
+        loader.addEventListener('transitionend', () => loader.remove(), { once: true });
+      }
+      scrambleStart();
+      introThenSettle();
+      if (ambientState === 'blocked') playAmbient();
+    };
+
+    Promise.all([
+      Promise.race([fontsReady, new Promise((r) => setTimeout(r, 600))]),
+      Promise.race([pageReady, new Promise((r) => setTimeout(r, 2000))]),
+      minLoader
+    ]).then(() => {
+      if (!loader || reduceMotion) {
+        enterSite();
+        return;
+      }
+      loader.classList.add('is-ready');
+      loader.addEventListener('click', enterSite, { once: true });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') enterSite();
+      }, { once: true });
     });
 
-    // Only events that actually unlock audio (so a touch's pointerdown doesn't waste the try)
+    // Ambient sound fallback if the visitor scrolls or taps later
     const onGesture = (e) => {
+      if (!entered) return;
       if (navigator.userActivation && !navigator.userActivation.isActive) return;
-      if (soundBtn && soundBtn.contains(e.target)) return; // the button handles itself
-      // Never react to clicks on links or buttons (e.g. "Résumé") — only neutral taps/keys
+      if (soundBtn && soundBtn.contains(e.target)) return;
       const onControl = e.target instanceof Element && e.target.closest('a, button, input, label');
       if (onControl || muted()) return;
-      hideTap();
-      if (introBlocked && !introPlayed && !replayed && window.scrollY < hero.offsetHeight * 0.4) {
-        replayed = true;
-        intro.currentTime = 0;
-        intro.play().then(() => { introPlayed = true; scrambleStart(); scrambleSettle(SCRAMBLE_MS); }).catch(() => {});
-      }
       if (ambientState === 'blocked') playAmbient();
     };
     ['pointerdown', 'pointerup', 'mousedown', 'keydown', 'touchend', 'click'].forEach((type) => {
@@ -406,7 +432,7 @@
       fade(ambient, 0, 300, () => ambient.pause());
     } else if (!document.hidden && pausedByTab) {
       pausedByTab = false;
-      if (ambientState === 'playing') ambient.play().then(() => fade(ambient, AMBIENT_VOL, 800)).catch(() => {});
+      if (ambientState === 'playing') ambient.play().then(() => fade(ambient, AMBIENT_VOL, 800)).catch(() => { });
     }
   });
 
@@ -457,4 +483,144 @@
       if (e.key === 'Escape' && menuEl.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
     });
   }
+  /* ---------- 14. WINDOW-DECK — Interactive Desktop Window Showcase (GSAP) ---------- */
+  const customCursor = document.querySelector('.cursor');
+  document.querySelectorAll('[data-datewise-stage], [data-window-deck]').forEach((stage) => {
+    const canvas = stage.querySelector('[data-datewise-canvas]');
+    const floatWin = stage.querySelector('[data-datewise-float]');
+    const slides = floatWin ? [...floatWin.querySelectorAll('img')] : [];
+    const video = floatWin ? floatWin.querySelector('video') : null;
+    if (!canvas || !floatWin || (!slides.length && !video)) return;
+    if (video) video.playbackRate = 1.25;
+
+    const hasGSAP = typeof window.gsap !== 'undefined';
+    const isTouch = window.matchMedia('(max-width: 800px), (hover: none), (pointer: coarse)').matches;
+    let isVisible = true;
+    let hovering = false;
+    let slideIdx = 0;
+    let slideTimer = null;
+
+    // Crossfade images inside the floating window (permanent home image stays static)
+    const showSlide = (next) => {
+      const prevEl = slides[slideIdx];
+      const nextEl = slides[next];
+      if (!prevEl || !nextEl || prevEl === nextEl) return;
+      slideIdx = next;
+      if (hasGSAP && !reduceMotion) {
+        window.gsap.to(prevEl, { opacity: 0, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+        window.gsap.to(nextEl, { opacity: 1, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+      } else {
+        prevEl.classList.remove('is-active');
+        nextEl.classList.add('is-active');
+      }
+    };
+
+    const startSlideshow = () => {
+      if (video && isTouch && !reduceMotion) video.play().catch(() => { });
+      if (slideTimer || reduceMotion || slides.length < 2) return;
+      slideTimer = setInterval(() => {
+        if (isVisible && (hovering || isTouch)) showSlide((slideIdx + 1) % slides.length);
+      }, 1050);
+    };
+
+    const stopSlideshow = () => {
+      if (video) video.pause();
+      clearInterval(slideTimer);
+      slideTimer = null;
+    };
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startSlideshow();
+        else stopSlideshow();
+      }, { threshold: 0.05 }).observe(stage);
+    } else {
+      startSlideshow();
+    }
+
+    if (isTouch || reduceMotion) return;
+
+    let tx = 0, ty = 0;
+    let cx = 0, cy = 0;
+    let tickerActive = false;
+
+    const tick = () => {
+      if (!isVisible) { tickerActive = false; if (hasGSAP) window.gsap.ticker.remove(tick); return; }
+      cx += (tx - cx) * 0.14;
+      cy += (ty - cy) * 0.14;
+
+      if (hasGSAP) {
+        window.gsap.set(floatWin, { x: cx, y: cy });
+      } else {
+        floatWin.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      }
+
+      const settled = Math.abs(tx - cx) < 0.15 && Math.abs(ty - cy) < 0.15;
+      if (!hovering && settled) {
+        tickerActive = false;
+        if (hasGSAP) window.gsap.ticker.remove(tick);
+      } else if (!hasGSAP) {
+        requestAnimationFrame(tick);
+      }
+    };
+
+    const ensureTicker = () => {
+      if (tickerActive) return;
+      tickerActive = true;
+      if (hasGSAP) window.gsap.ticker.add(tick);
+      else requestAnimationFrame(tick);
+    };
+
+    const updateTarget = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      tx = nx * canvas.clientWidth - floatWin.offsetWidth * 0.5;
+      ty = ny * canvas.clientHeight - floatWin.offsetHeight * 0.5;
+    };
+
+    stage.addEventListener('pointerenter', (e) => {
+      hovering = true;
+      customCursor?.classList.add('is-hidden');
+      if (video && !reduceMotion) { video.playbackRate = 1.25; video.play().catch(() => { }); }
+      updateTarget(e);
+      cx = tx;
+      cy = ty;
+      const targetScale = window.innerWidth <= 1000 ? 1.025 : 1.045;
+      if (hasGSAP) {
+        window.gsap.set(floatWin, { x: cx, y: cy });
+        window.gsap.to(floatWin, { opacity: 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+        window.gsap.to(canvas, { scale: targetScale, duration: 0.65, ease: 'power3.out', overwrite: 'auto' });
+      } else {
+        floatWin.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+        floatWin.style.opacity = '1';
+        canvas.style.transition = 'transform .65s cubic-bezier(.23,1,.32,1)';
+        canvas.style.transform = `scale(${targetScale})`;
+      }
+      ensureTicker();
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!hovering || !isVisible) return;
+      updateTarget(e);
+      ensureTicker();
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      hovering = false;
+      customCursor?.classList.remove('is-hidden');
+      if (video) video.pause();
+      if (hasGSAP) {
+        window.gsap.to(floatWin, { opacity: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+        window.gsap.to(canvas, { scale: 1, duration: 0.75, ease: 'power3.out', overwrite: 'auto' });
+      } else {
+        floatWin.style.opacity = '0';
+        canvas.style.transition = 'transform .75s cubic-bezier(.23,1,.32,1)';
+        canvas.style.transform = 'scale(1)';
+      }
+      ensureTicker();
+    });
+  });
 })();
