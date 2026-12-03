@@ -543,6 +543,7 @@
 
     let tx = 0, ty = 0;
     let cx = 0, cy = 0;
+    let lastX = 0, lastY = 0;
     let tickerActive = false;
 
     const tick = () => {
@@ -572,20 +573,38 @@
       else requestAnimationFrame(tick);
     };
 
-    const updateTarget = (e) => {
+    const updateTarget = (clientX, clientY) => {
+      lastX = clientX;
+      lastY = clientY;
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const nx = (e.clientX - rect.left) / rect.width;
-      const ny = (e.clientY - rect.top) / rect.height;
+      const nx = (clientX - rect.left) / rect.width;
+      const ny = (clientY - rect.top) / rect.height;
       tx = nx * canvas.clientWidth - floatWin.offsetWidth * 0.5;
       ty = ny * canvas.clientHeight - floatWin.offsetHeight * 0.5;
+    };
+
+    const leaveStage = () => {
+      if (!hovering) return;
+      hovering = false;
+      customCursor?.classList.remove('is-hidden');
+      if (video) video.pause();
+      if (hasGSAP) {
+        window.gsap.to(floatWin, { opacity: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+        window.gsap.to(canvas, { scale: 1, duration: 0.75, ease: 'power3.out', overwrite: 'auto' });
+      } else {
+        floatWin.style.opacity = '0';
+        canvas.style.transition = 'transform .75s cubic-bezier(.23,1,.32,1)';
+        canvas.style.transform = 'scale(1)';
+      }
+      ensureTicker();
     };
 
     stage.addEventListener('pointerenter', (e) => {
       hovering = true;
       customCursor?.classList.add('is-hidden');
       if (video && !reduceMotion) { video.playbackRate = 1.25; video.play().catch(() => { }); }
-      updateTarget(e);
+      updateTarget(e.clientX, e.clientY);
       cx = tx;
       cy = ty;
       const targetScale = window.innerWidth <= 1000 ? 1.025 : 1.045;
@@ -604,23 +623,22 @@
 
     stage.addEventListener('pointermove', (e) => {
       if (!hovering || !isVisible) return;
-      updateTarget(e);
+      updateTarget(e.clientX, e.clientY);
       ensureTicker();
     });
 
-    stage.addEventListener('pointerleave', () => {
-      hovering = false;
-      customCursor?.classList.remove('is-hidden');
-      if (video) video.pause();
-      if (hasGSAP) {
-        window.gsap.to(floatWin, { opacity: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
-        window.gsap.to(canvas, { scale: 1, duration: 0.75, ease: 'power3.out', overwrite: 'auto' });
-      } else {
-        floatWin.style.opacity = '0';
-        canvas.style.transition = 'transform .75s cubic-bezier(.23,1,.32,1)';
-        canvas.style.transform = 'scale(1)';
+    stage.addEventListener('pointerleave', leaveStage);
+
+    window.addEventListener('scroll', () => {
+      if (!hovering || !isVisible) return;
+      const rect = canvas.getBoundingClientRect();
+      const inside = lastX >= rect.left && lastX <= rect.right && lastY >= rect.top && lastY <= rect.bottom;
+      if (!inside) {
+        leaveStage();
+        return;
       }
+      updateTarget(lastX, lastY);
       ensureTicker();
-    });
+    }, { passive: true });
   });
 })();
