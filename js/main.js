@@ -483,29 +483,107 @@
       if (e.key === 'Escape' && menuEl.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
     });
   }
-  /* ---------- 14. WINDOW-DECK — Interactive Desktop Window Showcase (GSAP) ---------- */
+  /* ---------- 14. WINDOW-DECK — Centralized Controller (GSAP + Media Lifecycle) ---------- */
   const customCursor = document.querySelector('.cursor');
-  document.querySelectorAll('[data-datewise-stage], [data-window-deck]').forEach((stage) => {
-    const canvas = stage.querySelector('[data-datewise-canvas]');
-    const floatWin = stage.querySelector('[data-datewise-float]');
-    const slides = floatWin ? [...floatWin.querySelectorAll('img')] : [];
-    const video = floatWin ? floatWin.querySelector('video') : null;
-    if (!canvas || !floatWin || (!slides.length && !video)) return;
-    if (video) video.playbackRate = 1.25;
-
+  const deckStages = [...document.querySelectorAll('[data-datewise-stage], [data-window-deck]')];
+  if (deckStages.length) {
     const hasGSAP = typeof window.gsap !== 'undefined';
-    const isTouch = window.matchMedia('(max-width: 800px), (hover: none), (pointer: coarse)').matches;
-    let isVisible = true;
-    let hovering = false;
-    let slideIdx = 0;
-    let slideTimer = null;
+    const isTouchQuery = window.matchMedia('(max-width: 800px), (hover: none), (pointer: coarse)');
+    let isTouch = isTouchQuery.matches;
+    let activeDeck = null;
+    let tickerRunning = false;
+    let scrollRaf = 0;
 
-    // Crossfade images inside the floating window (permanent home image stays static)
-    const showSlide = (next) => {
-      const prevEl = slides[slideIdx];
-      const nextEl = slides[next];
+    const safeLoadVideo = (video) => {
+      if (!video) return;
+      if (!video.src && video.dataset.src) {
+        video.src = video.dataset.src;
+        video.preload = 'auto';
+        video.load();
+      }
+    };
+
+    const safePlayVideo = (deck) => {
+      const { video } = deck;
+      if (!video || reduceMotion) return;
+      safeLoadVideo(video);
+      video.playbackRate = 1.25;
+      deck.wantPlay = true;
+      if (deck.playPromise) return;
+      const attempt = video.play();
+      if (attempt && typeof attempt.then === 'function') {
+        deck.playPromise = attempt.then(() => {
+          deck.playPromise = null;
+          if (!deck.wantPlay && !video.paused) video.pause();
+        }).catch((err) => {
+          deck.playPromise = null;
+          if (err && err.name !== 'AbortError') {
+            console.warn('[WindowDeck] Video playback failed:', err.name, err.message);
+          }
+        });
+      }
+    };
+
+    const safePauseVideo = (deck) => {
+      const { video } = deck;
+      if (!video) return;
+      deck.wantPlay = false;
+      if (deck.playPromise) return; // resolved handler above will pause cleanly
+      if (!video.paused) video.pause();
+    };
+
+    const decks = deckStages.map((stage) => {
+      const canvas = stage.querySelector('[data-datewise-canvas]');
+      const floatWin = stage.querySelector('[data-datewise-float]');
+      const slides = floatWin ? [...floatWin.querySelectorAll('img')] : [];
+      const video = floatWin ? floatWin.querySelector('video') : null;
+      if (!canvas || !floatWin || (!slides.length && !video)) return null;
+
+      if (video) {
+        video.muted = true;
+        video.playsInline = true;
+        video.addEventListener('error', () => {
+          console.warn('[WindowDeck] Video media error:', video.error?.message || 'Unknown error');
+        });
+      }
+
+      return {
+        stage,
+        canvas,
+        floatWin,
+        slides,
+        video,
+        visible: false,
+        nearViewport: false,
+        hovering: false,
+        wantPlay: false,
+        playPromise: null,
+        slideIdx: 0,
+        slideTimer: null,
+        metrics: { left: 0, top: 0, width: 1, height: 1, cw: 1, ch: 1, fw: 0, fh: 0 },
+        tx: 0, ty: 0,
+        cx: 0, cy: 0,
+        lastX: 0, lastY: 0,
+      };
+    }).filter(Boolean);
+
+    const measureDeck = (deck) => {
+      const rect = deck.canvas.getBoundingClientRect();
+      deck.metrics.left = rect.left;
+      deck.metrics.top = rect.top;
+      deck.metrics.width = rect.width || 1;
+      deck.metrics.height = rect.height || 1;
+      deck.metrics.cw = deck.canvas.clientWidth || 1;
+      deck.metrics.ch = deck.canvas.clientHeight || 1;
+      deck.metrics.fw = deck.floatWin.offsetWidth;
+      deck.metrics.fh = deck.floatWin.offsetHeight;
+    };
+
+    const showSlide = (deck, next) => {
+      const prevEl = deck.slides[deck.slideIdx];
+      const nextEl = deck.slides[next];
       if (!prevEl || !nextEl || prevEl === nextEl) return;
-      slideIdx = next;
+      deck.slideIdx = next;
       if (hasGSAP && !reduceMotion) {
         window.gsap.to(prevEl, { opacity: 0, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
         window.gsap.to(nextEl, { opacity: 1, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
@@ -515,130 +593,198 @@
       }
     };
 
-    const startSlideshow = () => {
-      if (video && isTouch && !reduceMotion) video.play().catch(() => { });
-      if (slideTimer || reduceMotion || slides.length < 2) return;
-      slideTimer = setInterval(() => {
-        if (isVisible && (hovering || isTouch)) showSlide((slideIdx + 1) % slides.length);
+    const startDeckMedia = (deck) => {
+      if (deck.video && (deck.hovering || isTouch) && deck.visible) safePlayVideo(deck);
+      if (deck.slideTimer || reduceMotion || deck.slides.length < 2) return;
+      deck.slideTimer = setInterval(() => {
+        if (deck.visible && (deck.hovering || isTouch)) {
+          showSlide(deck, (deck.slideIdx + 1) % deck.slides.length);
+        }
       }, 1050);
     };
 
-    const stopSlideshow = () => {
-      if (video) video.pause();
-      clearInterval(slideTimer);
-      slideTimer = null;
+    const stopDeckMedia = (deck) => {
+      safePauseVideo(deck);
+      clearInterval(deck.slideTimer);
+      deck.slideTimer = null;
     };
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        isVisible = entry.isIntersecting;
-        if (isVisible) startSlideshow();
-        else stopSlideshow();
-      }, { threshold: 0.05 }).observe(stage);
-    } else {
-      startSlideshow();
-    }
-
-    if (isTouch || reduceMotion) return;
-
-    let tx = 0, ty = 0;
-    let cx = 0, cy = 0;
-    let lastX = 0, lastY = 0;
-    let tickerActive = false;
-
-    const tick = () => {
-      if (!isVisible) { tickerActive = false; if (hasGSAP) window.gsap.ticker.remove(tick); return; }
-      cx += (tx - cx) * 0.14;
-      cy += (ty - cy) * 0.14;
-
-      if (hasGSAP) {
-        window.gsap.set(floatWin, { x: cx, y: cy });
-      } else {
-        floatWin.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    const tickAll = () => {
+      let anyActive = false;
+      for (let i = 0; i < decks.length; i++) {
+        const d = decks[i];
+        if (!d.visible) continue;
+        const dx = d.tx - d.cx;
+        const dy = d.ty - d.cy;
+        const settled = Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15;
+        if (!d.hovering && settled) continue;
+        anyActive = true;
+        d.cx += dx * 0.14;
+        d.cy += dy * 0.14;
+        if (hasGSAP) {
+          window.gsap.set(d.floatWin, { x: d.cx, y: d.cy });
+        } else {
+          d.floatWin.style.transform = `translate3d(${d.cx}px, ${d.cy}px, 0)`;
+        }
       }
-
-      const settled = Math.abs(tx - cx) < 0.15 && Math.abs(ty - cy) < 0.15;
-      if (!hovering && settled) {
-        tickerActive = false;
-        if (hasGSAP) window.gsap.ticker.remove(tick);
+      if (!anyActive) {
+        tickerRunning = false;
+        if (hasGSAP) window.gsap.ticker.remove(tickAll);
       } else if (!hasGSAP) {
-        requestAnimationFrame(tick);
+        requestAnimationFrame(tickAll);
       }
     };
 
     const ensureTicker = () => {
-      if (tickerActive) return;
-      tickerActive = true;
-      if (hasGSAP) window.gsap.ticker.add(tick);
-      else requestAnimationFrame(tick);
+      if (tickerRunning || isTouch || reduceMotion) return;
+      tickerRunning = true;
+      if (hasGSAP) window.gsap.ticker.add(tickAll);
+      else requestAnimationFrame(tickAll);
     };
 
-    const updateTarget = (clientX, clientY) => {
-      lastX = clientX;
-      lastY = clientY;
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const nx = (clientX - rect.left) / rect.width;
-      const ny = (clientY - rect.top) / rect.height;
-      tx = nx * canvas.clientWidth - floatWin.offsetWidth * 0.5;
-      ty = ny * canvas.clientHeight - floatWin.offsetHeight * 0.5;
+    const updateTargetFromCache = (deck, clientX, clientY) => {
+      deck.lastX = clientX;
+      deck.lastY = clientY;
+      const m = deck.metrics;
+      const nx = (clientX - m.left) / m.width;
+      const ny = (clientY - m.top) / m.height;
+      deck.tx = nx * m.cw - m.fw * 0.5;
+      deck.ty = ny * m.ch - m.fh * 0.5;
     };
 
-    const leaveStage = () => {
-      if (!hovering) return;
-      hovering = false;
+    const deactivateDeck = (deck) => {
+      if (!deck || !deck.hovering) return;
+      deck.hovering = false;
+      if (activeDeck === deck) activeDeck = null;
       customCursor?.classList.remove('is-hidden');
-      if (video) video.pause();
+      safePauseVideo(deck);
       if (hasGSAP) {
-        window.gsap.to(floatWin, { opacity: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
-        window.gsap.to(canvas, { scale: 1, duration: 0.75, ease: 'power3.out', overwrite: 'auto' });
+        window.gsap.to(deck.floatWin, { opacity: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+        window.gsap.to(deck.canvas, { scale: 1, duration: 0.75, ease: 'power3.out', overwrite: 'auto' });
       } else {
-        floatWin.style.opacity = '0';
-        canvas.style.transition = 'transform .75s cubic-bezier(.23,1,.32,1)';
-        canvas.style.transform = 'scale(1)';
+        deck.floatWin.style.opacity = '0';
+        deck.canvas.style.transition = 'transform .75s cubic-bezier(.23,1,.32,1)';
+        deck.canvas.style.transform = 'scale(1)';
       }
       ensureTicker();
     };
 
-    stage.addEventListener('pointerenter', (e) => {
-      hovering = true;
+    const activateDeck = (deck, clientX, clientY) => {
+      if (activeDeck && activeDeck !== deck) deactivateDeck(activeDeck);
+      activeDeck = deck;
+      deck.hovering = true;
       customCursor?.classList.add('is-hidden');
-      if (video && !reduceMotion) { video.playbackRate = 1.25; video.play().catch(() => { }); }
-      updateTarget(e.clientX, e.clientY);
-      cx = tx;
-      cy = ty;
+      measureDeck(deck);
+      updateTargetFromCache(deck, clientX, clientY);
+      deck.cx = deck.tx;
+      deck.cy = deck.ty;
+      if (deck.video && !reduceMotion) safePlayVideo(deck);
       const targetScale = window.innerWidth <= 1000 ? 1.025 : 1.045;
       if (hasGSAP) {
-        window.gsap.set(floatWin, { x: cx, y: cy });
-        window.gsap.to(floatWin, { opacity: 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
-        window.gsap.to(canvas, { scale: targetScale, duration: 0.65, ease: 'power3.out', overwrite: 'auto' });
+        window.gsap.set(deck.floatWin, { x: deck.cx, y: deck.cy });
+        window.gsap.to(deck.floatWin, { opacity: 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+        window.gsap.to(deck.canvas, { scale: targetScale, duration: 0.65, ease: 'power3.out', overwrite: 'auto' });
       } else {
-        floatWin.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-        floatWin.style.opacity = '1';
-        canvas.style.transition = 'transform .65s cubic-bezier(.23,1,.32,1)';
-        canvas.style.transform = `scale(${targetScale})`;
+        deck.floatWin.style.transform = `translate3d(${deck.cx}px, ${deck.cy}px, 0)`;
+        deck.floatWin.style.opacity = '1';
+        deck.canvas.style.transition = 'transform .65s cubic-bezier(.23,1,.32,1)';
+        deck.canvas.style.transform = `scale(${targetScale})`;
       }
       ensureTicker();
+    };
+
+    // Single shared preload observer (loads video only when near viewport)
+    if ('IntersectionObserver' in window) {
+      const preloadIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const deck = decks.find((d) => d.stage === entry.target);
+          if (deck && entry.isIntersecting && !deck.nearViewport) {
+            deck.nearViewport = true;
+            safeLoadVideo(deck.video);
+            preloadIO.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '250px 0px' });
+
+      const visIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const deck = decks.find((d) => d.stage === entry.target);
+          if (!deck) return;
+          deck.visible = entry.isIntersecting;
+          if (deck.visible) {
+            startDeckMedia(deck);
+          } else {
+            stopDeckMedia(deck);
+            if (deck.hovering) deactivateDeck(deck);
+          }
+        });
+      }, { threshold: 0.05 });
+
+      decks.forEach((d) => {
+        preloadIO.observe(d.stage);
+        visIO.observe(d.stage);
+      });
+    } else {
+      decks.forEach((d) => {
+        d.visible = true;
+        safeLoadVideo(d.video);
+        startDeckMedia(d);
+      });
+    }
+
+    decks.forEach((deck) => {
+      deck.stage.addEventListener('pointerenter', (e) => {
+        if (isTouch || reduceMotion) return;
+        activateDeck(deck, e.clientX, e.clientY);
+      });
+      deck.stage.addEventListener('pointermove', (e) => {
+        if (isTouch || reduceMotion || !deck.hovering || !deck.visible) return;
+        updateTargetFromCache(deck, e.clientX, e.clientY);
+        ensureTicker();
+      });
+      deck.stage.addEventListener('pointerleave', () => {
+        if (isTouch || reduceMotion) return;
+        deactivateDeck(deck);
+      });
     });
 
-    stage.addEventListener('pointermove', (e) => {
-      if (!hovering || !isVisible) return;
-      updateTarget(e.clientX, e.clientY);
-      ensureTicker();
-    });
-
-    stage.addEventListener('pointerleave', leaveStage);
-
+    // Single rAF-coalesced scroll & resize handler for the active deck
     window.addEventListener('scroll', () => {
-      if (!hovering || !isVisible) return;
-      const rect = canvas.getBoundingClientRect();
-      const inside = lastX >= rect.left && lastX <= rect.right && lastY >= rect.top && lastY <= rect.bottom;
-      if (!inside) {
-        leaveStage();
-        return;
-      }
-      updateTarget(lastX, lastY);
-      ensureTicker();
+      if (!activeDeck || !activeDeck.hovering || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const deck = activeDeck;
+        if (!deck || !deck.hovering) return;
+        measureDeck(deck);
+        const m = deck.metrics;
+        const inside = deck.lastX >= m.left && deck.lastX <= m.left + m.width &&
+                       deck.lastY >= m.top && deck.lastY <= m.top + m.height;
+        if (!inside) {
+          deactivateDeck(deck);
+          return;
+        }
+        updateTargetFromCache(deck, deck.lastX, deck.lastY);
+        ensureTicker();
+      });
     }, { passive: true });
-  });
+
+    window.addEventListener('resize', () => {
+      isTouch = isTouchQuery.matches;
+      if (activeDeck) {
+        if (isTouch) deactivateDeck(activeDeck);
+        else measureDeck(activeDeck);
+      }
+    }, { passive: true });
+
+    // Pause active deck video when browser tab goes hidden
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        decks.forEach((d) => safePauseVideo(d));
+      } else if (isTouch) {
+        decks.forEach((d) => { if (d.visible && d.video) safePlayVideo(d); });
+      } else if (activeDeck?.hovering && activeDeck.video) {
+        safePlayVideo(activeDeck);
+      }
+    });
+  }
 })();
