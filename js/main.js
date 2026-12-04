@@ -166,13 +166,16 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
-        const target = Number(el.dataset.count);
+        const raw = el.dataset.count;
+        const target = Number(raw);
+        const decimals = (raw.split('.')[1] || '').length;
+        const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : '%';
         const start = performance.now();
         const dur = 1400;
         const tick = (t) => {
           const p = Math.min((t - start) / dur, 1);
           const eased = 1 - Math.pow(1 - p, 4);
-          el.textContent = Math.round(target * eased) + '%';
+          el.textContent = (target * eased).toFixed(decimals) + suffix;
           if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -180,40 +183,6 @@
       });
     }, { threshold: 0.6 });
     counters.forEach((el) => co.observe(el));
-  }
-
-  /* ---------- 5b. Scramble capability numbers (07–10) on scroll ---------- */
-  const scrambleNums = document.querySelectorAll('[data-scramble-num]');
-  if (scrambleNums.length && 'IntersectionObserver' in window && !reduceMotion) {
-    const DIGITS = '0123456789';
-    const so = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const final = el.textContent.trim();
-        const start = performance.now();
-        const dur = 900;
-        let lastSwap = 0;
-        const tick = (t) => {
-          const p = Math.min((t - start) / dur, 1);
-          if (p >= 1) {
-            el.textContent = final;
-            return;
-          }
-          if (t - lastSwap > 50) {
-            lastSwap = t;
-            const keep = Math.floor(p * final.length);
-            let out = final.slice(0, keep);
-            for (let k = keep; k < final.length; k++) out += DIGITS[(Math.random() * 10) | 0];
-            el.textContent = out;
-          }
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-        so.unobserve(el);
-      });
-    }, { threshold: 0.4 });
-    scrambleNums.forEach((el) => so.observe(el));
   }
 
   /* ---------- 6. Rotating proof name ---------- */
