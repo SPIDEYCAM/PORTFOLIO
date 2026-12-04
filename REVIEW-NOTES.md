@@ -1,4 +1,4 @@
-<!-- Cold read by a subagent with zero context about you. Verbatim, unedited. Nothing here has been applied to the site. -->
+"'"<!-- Cold read by a subagent with zero context about you. Verbatim, unedited. Nothing here has been applied to the site. -->
 
 # Portfolio review: Vedant Bajpai (ML Engineer / Full-stack)
 
@@ -114,3 +114,4 @@ The pattern: you have numbers, which is good, but none of them come with the con
 ---
 
 **Bottom line:** I'd probably move you to a phone screen *if* I went looking. You have real shipped work, a production ML internship and obvious craft. Right now, though, the site makes me dig for proof and makes me doubt the numbers, and it may start playing music while I do it. Fix #1 and #2 and this goes from "maybe" to "yes, let's talk".
+"'"

@@ -5,12 +5,21 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.querySelector('.hero');
+  const returning = document.documentElement.classList.contains('is-returning'); // set in index.html <head>
 
   // localStorage can throw (private mode, blocked storage) — never let it break the page
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
   };
+  // Same, but only for this visit: carries "already entered" and the music position between pages
+  const visit = {
+    get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } },
+  };
+
+  /* ---------- 0. Smooth wheel scrolling (Lenis, native scroll underneath) ---------- */
+  const lenis = window.Lenis && !reduceMotion ? new window.Lenis({ autoRaf: true, anchors: true, lerp: 0.11 }) : null;
 
   /* ---------- 1. Hero name: split into letters (rise in + italic on hover via CSS) ---------- */
   const name = document.querySelector('[data-split]');
@@ -260,10 +269,11 @@
   };
   if (nav) {
     nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
-    if (hero && 'IntersectionObserver' in window) {
+    const navTop = hero || document.querySelector('[data-nav-top]');
+    if (navTop && 'IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
         nav.classList.toggle('is-solid', !entry.isIntersecting);
-      }, { rootMargin: `-${Math.round(nav.offsetHeight)}px 0px 0px 0px` }).observe(hero);
+      }, { rootMargin: `-${Math.round(nav.offsetHeight)}px 0px 0px 0px` }).observe(navTop);
     }
   }
 
@@ -283,7 +293,7 @@
   if (intro) { intro.preload = 'auto'; intro.volume = 0.8; }
 
   // Every reload starts at the top, so the intro always runs
-  if (hero && 'scrollRestoration' in history) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
+  if (hero && !returning && 'scrollRestoration' in history) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
 
   const fades = new WeakMap();
   const fade = (audio, to, ms, done) => {
@@ -314,6 +324,7 @@
       ambient = new Audio('assets/sounds/ambient.mp3');
       ambient.loop = true;
       ambient.preload = 'none';
+      ambient.currentTime = Number(visit.get('vb-music')) || 0;   // pick up where the last page left off
     }
     ambient.volume = 0;
     ambient.play().then(() => {
@@ -343,7 +354,7 @@
   const introThenSettle = () => {
     let fired = false;
     const go = () => { if (!fired) { fired = true; scrambleSettle(SCRAMBLE_MS); } };
-    if (!intro || muted()) { hideTap(); go(); return; }
+    if (!intro || returning || muted()) { hideTap(); go(); return; }
     intro.currentTime = 0;
     intro.play()
       .then(() => { introPlayed = true; hideTap(); go(); })
@@ -360,13 +371,15 @@
     const pageReady = document.readyState === 'complete'
       ? Promise.resolve()
       : new Promise((r) => window.addEventListener('load', r, { once: true }));
-    const minLoader = loader && !reduceMotion ? new Promise((r) => setTimeout(r, 950)) : Promise.resolve();
+    const minLoader = loader && !reduceMotion && !returning ? new Promise((r) => setTimeout(r, 950)) : Promise.resolve();
 
     let entered = false;
     const enterSite = () => {
       if (entered) return;
       entered = true;
-      if (loader) {
+      visit.set('vb-in', '1');
+      if (loader && returning) loader.remove();
+      else if (loader) {
         loader.classList.add('is-done');
         loader.addEventListener('transitionend', () => loader.remove(), { once: true });
       }
@@ -377,10 +390,10 @@
 
     Promise.all([
       Promise.race([fontsReady, new Promise((r) => setTimeout(r, 600))]),
-      Promise.race([pageReady, new Promise((r) => setTimeout(r, 2000))]),
+      Promise.race([pageReady, new Promise((r) => setTimeout(r, returning ? 0 : 2000))]),
       minLoader
     ]).then(() => {
-      if (!loader || reduceMotion) {
+      if (!loader || reduceMotion || returning) {
         enterSite();
         return;
       }
@@ -421,11 +434,23 @@
 
   // Ambient starts the moment the visitor scrolls
   const checkAmbient = () => {
-    if (!intro || scrolled || window.scrollY < 4) return;
+    if (!soundBtn || scrolled || window.scrollY < 4) return;
     scrolled = true;
-    soundBtn?.classList.add('is-shown');
-    playAmbient();
+    soundBtn.classList.add('is-shown');
+    if (hero && !returning) playAmbient();    // only a fresh visit to the home page starts music; other pages continue it
   };
+  if (visit.get('vb-music') && soundBtn) {
+    soundBtn.classList.add('is-shown');
+    playAmbient();
+  }
+  window.addEventListener('pagehide', () => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'auto';   // so Back returns to the same spot
+    visit.set('vb-music', ambientState === 'playing' ? String(ambient.currentTime) : '');
+    ambient?.pause();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && ambientState === 'playing') ambient.play().catch(() => setBtn('blocked'));
+  });
 
   // Pause quietly when the tab is hidden, resume when it comes back
   document.addEventListener('visibilitychange', () => {
@@ -478,6 +503,7 @@
       nav?.classList.toggle('is-menu', open);
       if (open) nav?.classList.remove('is-hidden');
       document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) lenis?.stop(); else lenis?.start();
       if (open) menuEl.querySelector('a')?.focus({ preventScroll: true });
     };
     menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));

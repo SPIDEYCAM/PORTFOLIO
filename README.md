@@ -10,7 +10,14 @@ Plain HTML, CSS and JavaScript. No build step, no installs.
 
 ## Files
 ```
-index.html            all content and sections
+index.html            home: hero, selected work, proof, designer side, toolkit, footer
+about.html            portrait scan, facts, process, results
+projects.html         all projects, one working demo each
+css/pages.css         styles for about.html and projects.html
+js/about.js           About page scenes
+js/projects.js        Projects page demos
+js/face.js            face landmarks of the portrait (MediaPipe output)
+js/nz-days.js         New Zealand working-day maths (self-check: node js/nz-days.js)
 css/styles.css        design tokens at the top (:root), then one block per section
 js/main.js            interactions: name scramble, intro + ambient sound, smart nav, scene switch,
                       cursor, reveals, counters, clock
@@ -23,10 +30,8 @@ assets/Vedant_Bajpai_Resume.pdf
 ```
 
 ## To finish
-- [ ] Add your LinkedIn URL (search `linkedin.com/` in index.html).
-- [ ] Workspace photo → replace the `.placeholder` in "Plate 01" with `<img src="assets/workspace.jpg" alt="…">`.
-- [ ] Portrait → same in the footer (`assets/portrait.jpg`, 349×465 ratio).
-- [ ] Optional: swap `assets/plates/datewize.svg` for a real screenshot.
+- [ ] Point the MetaP and proctoring buttons at real repos (they go to the GitHub profile).
+- [ ] Add an `og:image` so shared links show a preview.
 - [ ] Optional: a real contact form (Formspree / Netlify Forms). For now the footer has a mailto link + Copy button.
 
 ## Sound

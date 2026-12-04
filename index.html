@@ -19,6 +19,14 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Coming from another page of this site (or a deep link): skip the loader, before first paint
+    try {
+      const nav = performance.getEntriesByType('navigation')[0];
+      if ((!nav || nav.type !== 'reload') && (location.hash || sessionStorage.getItem('vb-in')))
+        document.documentElement.classList.add('is-returning');
+    } catch (e) { /* storage blocked: the loader simply shows */ }
+  </script>
 </head>
 
 <body>
@@ -58,8 +66,8 @@
       <a class="nav__mark" href="#top"><img class="nav__cat" src="assets/cat_guitar_transparent.svg" alt=""
           aria-hidden="true"><span>Vedant<br>Bajpai</span></a>
       <div class="nav__links">
-        <a href="#work">Work</a>
-        <a href="#process">Process</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
         <a href="#designer">Design</a>
         <a href="#contact">Contact</a>
         <button class="nav__menu" aria-label="Open menu" aria-expanded="false"
@@ -70,8 +78,8 @@
     <!-- Full-screen menu, opened by the two-line button (js/main.js §13) -->
     <div class="menu" id="menu">
       <nav class="menu__links wrap" aria-label="Menu">
-        <a href="#work">Work</a>
-        <a href="#process">Process</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
         <a href="#designer">Design</a>
         <a href="#contact">Contact</a>
         <a href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé ↗</a>
@@ -151,135 +159,6 @@
 
   <main>
 
-    <!-- ============ 02 · PROMISE ============ -->
-    <section class="wrap section">
-      <p class="eyebrow reveal">Systems that see, interfaces that ship</p>
-      <p class="intro reveal">I build <span class="hl">machine-learning systems</span> that watch, track and understand
-        video — and the <span class="hl">calm,
-          fast, carefully designed web products</span> that put them in people’s hands. From a <span
-          class="hl">segmentation engine in production</span>
-        to <span class="hl">client platforms shipped across time zones</span>, I like work where <span class="hl">the
-          model, the code and the look</span> are made
-        together.</p>
-      <div class="actions reveal">
-        <a class="cap cap--dark cap--wide" href="#contact">Let’s chat</a>
-        <a class="cap cap--outline" href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé
-          (PDF)</a>
-      </div>
-
-      <div class="pair">
-        <figure class="reveal">
-          <!-- Replace with your own photo: assets/workspace.jpg -->
-          <div class="placeholder" style="aspect-ratio: 450 / 340"><span>[ Your workspace photo · 450×340 ]</span></div>
-          <figcaption>Plate 01 — The desk, the notebook, the GPU queue.</figcaption>
-        </figure>
-        <figure class="reveal">
-          <img src="assets/plates/sheets.svg" alt="" loading="lazy" style="aspect-ratio: 450 / 340">
-          <figcaption>Plate 02 — Layers: data, model, interface.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- At a glance -->
-    <section class="wrap section--tight" aria-label="At a glance">
-      <dl class="facts reveal">
-        <div>
-          <dt>Based in</dt>
-          <dd>New Delhi, India (IST)</dd>
-        </div>
-        <div>
-          <dt>Status</dt>
-          <dd>B.Tech CSE, Bennett ’26</dd>
-        </div>
-        <div>
-          <dt>Focus</dt>
-          <dd>ML engineering · Full-stack</dd>
-        </div>
-        <div>
-          <dt>Open to</dt>
-          <dd>Full-time roles · Remote, on-site</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- ============ 03 · PROCESS ============ -->
-    <section id="process" class="wrap section">
-      <h2 class="display reveal">Working with me is easy.</h2>
-      <div class="pause"></div>
-      <div class="proc">
-        <div class="step reveal">
-          <span class="step__num">01</span>
-          <div>
-            <p class="eyebrow">Understand the problem</p>
-            <p class="body">We start with the problem, not the model. Who uses it, what are we measuring, what does
-              “good” look like? A short written brief we both agree on.</p>
-          </div>
-        </div>
-        <div class="step reveal">
-          <span class="step__num">02</span>
-          <div>
-            <p class="eyebrow">Design the solution</p>
-            <p class="body">Architecture and interface sketched together — data flow, model choice, the screens people
-              will actually touch. Cheap to change while it’s still on paper.</p>
-          </div>
-        </div>
-        <div class="step step--shift reveal">
-          <span class="step__num">03</span>
-          <div>
-            <p class="eyebrow">Build the AI/ML component</p>
-            <p class="body">A working slice within days, on real data. Honest metrics — precision, recall, latency — so
-              decisions are made on evidence, not demos.</p>
-          </div>
-        </div>
-        <div class="step step--shift reveal">
-          <span class="step__num">04</span>
-          <div>
-            <p class="eyebrow">Develop the frontend &amp; backend</p>
-            <p class="body">Typed, tested, reusable — and good to look at. FastAPI services, Next.js front ends,
-              interfaces with real typographic care.</p>
-          </div>
-        </div>
-        <div class="step reveal">
-          <span class="step__num">05</span>
-          <div>
-            <p class="eyebrow">Integrate into a usable product</p>
-            <p class="body">Model, API and interface wired into one thing a person can use without reading the docs —
-              loading states, edge cases and failure modes included.</p>
-          </div>
-        </div>
-        <div class="step reveal">
-          <span class="step__num">06</span>
-          <div>
-            <p class="eyebrow">Deploy &amp; maintain</p>
-            <p class="body">Deployed, monitored, documented. Then we look at the numbers together and decide what to
-              improve next.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Capabilities -->
-    <section class="wrap section--tight" aria-label="Capabilities">
-      <div class="stats">
-        <div class="reveal">
-          <p class="stat__num" data-count="94.6">94.6%</p>
-          <p class="body">accuracy on my AI remote proctoring system (gaze and facial-landmark anomaly detection)</p>
-        </div>
-        <div class="reveal">
-          <p class="stat__num">&lt;100<small> ms</small></p>
-          <p class="body">inference latency on the same real-time pipeline</p>
-        </div>
-        <div class="reveal">
-          <p class="stat__num"><small>Up to </small><span data-count="94">94%</span></p>
-          <p class="body">accuracy classifying four emotions from EEG signals (DEAP dataset)</p>
-        </div>
-        <div class="reveal">
-          <p class="stat__num" data-count="2" data-suffix="">2</p>
-          <p class="body">client products shipped: DatewiseNZ and Foresee Consulting Services</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ 04 · HANGING GALLERY ============ -->
     <section id="work" class="wrap section">
       <div class="gallery__head reveal">
@@ -287,7 +166,11 @@
           <h2 class="heading gallery__title">Selected work,<br><em>2025 — 2026</em></h2>
           <p class="body">Production ML, client platforms and research. Built alone or inside small teams. Remote and
             in-studio.</p>
-          <a class="cap cap--dark" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">View GitHub</a>
+          <div class="actions">
+            <a class="cap cap--dark" href="projects.html">All projects</a>
+            <a class="cap cap--outline" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">View
+              GitHub</a>
+          </div>
         </div>
         <svg class="gallery__arrow" viewBox="0 0 84 120" aria-hidden="true">
           <path d="M12 4 C14 58, 56 64, 62 112" />
@@ -302,14 +185,14 @@
           <div class="dw-stage" data-datewise-stage style="aspect-ratio: 1917 / 760">
             <div class="dw-canvas" data-datewise-canvas>
               <div class="dw-main" data-datewise-main>
-                <img src="assets/datewisenz/datewise1.png" alt="DatewiseNZ home interface">
+                <img src="assets/datewisenz/datewise1.webp" alt="DatewiseNZ home interface">
               </div>
               <div class="dw-float" data-datewise-float aria-hidden="true">
-                <img class="is-active" src="assets/datewisenz/datewise2.png" alt="">
-                <img src="assets/datewisenz/datewise3.png" loading="lazy" alt="">
-                <img src="assets/datewisenz/datewise4.png" loading="lazy" alt="">
-                <img src="assets/datewisenz/datewise5.png" loading="lazy" alt="">
-                <img src="assets/datewisenz/datewise6.png" loading="lazy" alt="">
+                <img class="is-active" src="assets/datewisenz/datewise2.webp" alt="">
+                <img src="assets/datewisenz/datewise3.webp" loading="lazy" alt="">
+                <img src="assets/datewisenz/datewise4.webp" loading="lazy" alt="">
+                <img src="assets/datewisenz/datewise5.webp" loading="lazy" alt="">
+                <img src="assets/datewisenz/datewise6.webp" loading="lazy" alt="">
               </div>
             </div>
           </div>
@@ -333,7 +216,7 @@
                   loading="lazy">
               </div>
               <div class="dw-float" data-datewise-float aria-hidden="true">
-                <video data-src="assets/forsee/Recording%202026-12-02%20012336%20(1).mp4" poster="assets/foresee.webp"
+                <video data-src="assets/forsee/foresee.mp4" poster="assets/foresee.webp"
                   muted loop playsinline preload="none"></video>
               </div>
             </div>
@@ -480,12 +363,7 @@
           href="https://wa.me/917827231971?text=Hi%20Vedant!%20I%20just%20saw%20your%20portfolio%20and%20would%20love%20to%20connect."
           target="_blank" rel="noopener">Write to me</a></p>
 
-      <div class="closing__grid">
-        <figure>
-          <img src="assets/IMG-20251115-WA0590.jpg" alt="Portrait of Vedant Bajpai" style="aspect-ratio: 349 / 465">
-          <figcaption>Vedant, somewhere between a notebook and a deploy.</figcaption>
-        </figure>
-
+      <div class="closing__grid closing__grid--wide">
         <div class="closing__utils">
           <form class="signup" action="https://wa.me/917827231971" method="get" target="_blank">
             <label for="wa-msg">Write to me on WhatsApp</label>
@@ -506,7 +384,7 @@
             <div>
               <p class="label">Elsewhere</p>
               <p><a class="ulink" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">GitHub</a><br><a
-                  class="ulink" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><br><a
+                  class="ulink" href="https://www.linkedin.com/in/vedant-bajpai-671b83254/" target="_blank" rel="noopener">LinkedIn</a><br><a
                   class="ulink" href="https://datewisenz.com/" target="_blank" rel="noopener">datewisenz.com</a><br><a
                   class="ulink" href="https://foreseeconsultingservices.in/" target="_blank"
                   rel="noopener">foreseeconsultingservices.in</a></p>
@@ -531,6 +409,7 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 

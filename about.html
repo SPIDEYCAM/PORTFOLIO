@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Vedant Bajpai</title>
+  <meta name="description" content="Vedant Bajpai, ML engineer and full-stack developer in New Delhi: what I build, how I work, and the results so far.">
+  <meta name="theme-color" content="#fbf9f3">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-cat.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About — Vedant Bajpai">
+  <meta property="og:description" content="Vedant Bajpai, ML engineer and full-stack developer in New Delhi: what I build, how I work, and the results so far.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+  <!-- Custom cursor (desktop only, see js/main.js) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View ↗</span></div>
+
+  <nav class="nav nav--ink wrap" aria-label="Primary">
+    <a class="nav__mark" href="index.html"><img class="nav__cat" src="assets/cat_guitar_transparent.svg" alt=""
+        aria-hidden="true"><span>Vedant<br>Bajpai</span></a>
+    <div class="nav__links">
+      <a href="projects.html">Projects</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="index.html#designer">Design</a>
+      <a href="#contact">Contact</a>
+      <button class="nav__menu" aria-label="Open menu" aria-expanded="false"
+        aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Full-screen menu, opened by the two-line button (js/main.js §13) -->
+  <div class="menu" id="menu">
+    <nav class="menu__links wrap" aria-label="Menu">
+      <a href="projects.html">Projects</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="index.html#designer">Design</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ============ PORTRAIT SCAN ============
+         One pinned scene (js/about.js §1): the headline parts, the portrait moves into its frame, and the
+         model output for each [data-layer] phrase is drawn on the photo as the paragraph lights up. -->
+    <section class="scan" data-scan data-nav-top>
+      <div class="scan__stage">
+        <h1 class="scan__title">
+          <span class="scan__line scan__line--a"><span>Systems that see,</span></span>
+          <span class="scan__line scan__line--b"><span>interfaces that ship.</span></span>
+        </h1>
+
+        <figure class="scan__frame" data-frame>
+          <img class="scan__bg" src="assets/about/portrait.webp" width="702" height="934" alt="Portrait of Vedant Bajpai">
+          <img class="scan__cut" src="assets/about/portrait-cut.webp" width="702" height="934" alt="">
+          <canvas aria-hidden="true"></canvas>
+          <figcaption data-scan-caption>Vedant, somewhere between a notebook and a deploy.</figcaption>
+        </figure>
+
+        <div class="scan__copy">
+          <p class="intro" data-scan-text>I build <span class="hl">machine-learning systems</span> that <span
+              data-layer="box">watch,</span> <span data-layer="mesh">track</span> and <span
+              data-layer="mask">understand video</span> — and the <span class="hl" data-layer="grid">calm, fast, carefully
+              designed web products</span> that put them in people’s hands. From a <span class="hl">segmentation engine
+              in production</span> to <span class="hl">client platforms shipped across time zones</span>, I like work
+            where <span class="hl" data-layer="all">the model, the code and the look</span> are made together.</p>
+          <div class="actions">
+            <a class="cap cap--dark cap--wide" href="#contact">Let’s chat</a>
+            <a class="cap cap--outline" href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé
+              (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- At a glance -->
+    <section class="wrap section glance" aria-label="At a glance">
+      <figure class="glance__plate reveal">
+        <img src="assets/plates/sheets.svg" alt="" loading="lazy" style="aspect-ratio: 450 / 340">
+        <figcaption>Layers: data, model, interface.</figcaption>
+      </figure>
+      <dl class="glance__list">
+        <div class="reveal">
+          <dt>Based in</dt>
+          <dd>New Delhi, India <small>IST</small></dd>
+        </div>
+        <div class="reveal">
+          <dt>Status</dt>
+          <dd>B.Tech CSE, Bennett ’26</dd>
+        </div>
+        <div class="reveal">
+          <dt>Focus</dt>
+          <dd>ML engineering, full-stack</dd>
+        </div>
+        <div class="reveal">
+          <dt>Open to</dt>
+          <dd>Full-time roles <small>Remote, on-site</small></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ PROCESS ============
+         Scrolls sideways (js/about.js §2). One continuous line starts as a tangle and leaves as an arrow. -->
+    <section id="process" class="way" data-way>
+      <div class="way__stage">
+        <div class="way__track" data-way-track>
+          <svg class="way__line" aria-hidden="true">
+            <path data-way-path />
+            <path data-way-head d="M-16 -10 L0 0 L-16 10" />
+          </svg>
+          <h2 class="way__title">Working with me is <em>easy.</em></h2>
+          <ol class="way__steps">
+          <li class="way__step">
+            <span class="step__num">01</span>
+            <h3 class="eyebrow">Understand the problem</h3>
+            <p class="body">We start with the problem, not the model. Who uses it, what are we measuring, what does “good” look like? A short written brief we both agree on.</p>
+          </li>
+          <li class="way__step">
+            <span class="step__num">02</span>
+            <h3 class="eyebrow">Design the solution</h3>
+            <p class="body">Architecture and interface sketched together — data flow, model choice, the screens people will actually touch. Cheap to change while it’s still on paper.</p>
+          </li>
+          <li class="way__step">
+            <span class="step__num">03</span>
+            <h3 class="eyebrow">Build the AI/ML component</h3>
+            <p class="body">A working slice within days, on real data. Honest metrics — precision, recall, latency — so decisions are made on evidence, not demos.</p>
+          </li>
+          <li class="way__step">
+            <span class="step__num">04</span>
+            <h3 class="eyebrow">Develop the frontend &amp; backend</h3>
+            <p class="body">Typed, tested, reusable — and good to look at. FastAPI services, Next.js front ends, interfaces with real typographic care.</p>
+          </li>
+          <li class="way__step">
+            <span class="step__num">05</span>
+            <h3 class="eyebrow">Integrate into a usable product</h3>
+            <p class="body">Model, API and interface wired into one thing a person can use without reading the docs — loading states, edge cases and failure modes included.</p>
+          </li>
+          <li class="way__step">
+            <span class="step__num">06</span>
+            <h3 class="eyebrow">Deploy &amp; maintain</h3>
+            <p class="body">Deployed, monitored, documented. Then we look at the numbers together and decide what to improve next.</p>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="wrap section" aria-label="Results">
+      <div class="stats">
+        <div class="reveal">
+          <p class="stat__num" data-count="94.6">94.6%</p>
+          <p class="body">accuracy on my AI remote proctoring system (gaze and facial-landmark anomaly detection)</p>
+        </div>
+        <div class="reveal">
+          <p class="stat__num">&lt;100<small> ms</small></p>
+          <p class="body">inference latency on the same real-time pipeline</p>
+        </div>
+        <div class="reveal">
+          <p class="stat__num"><small>Up to </small><span data-count="94">94%</span></p>
+          <p class="body">accuracy classifying four emotions from EEG signals (DEAP dataset)</p>
+        </div>
+        <div class="reveal">
+          <p class="stat__num" data-count="2" data-suffix="">2</p>
+          <p class="body">client products shipped: DatewiseNZ and Foresee Consulting Services</p>
+        </div>
+      </div>
+    </section>
+
+    <a class="next wrap" href="projects.html">
+      <span class="next__text">See the <span class="slot"><img src="assets/metap.webp" alt="" loading="lazy"></span>projects</span>
+      <svg class="ne" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M10 30 L30 10 M14 10 H30 V26" />
+      </svg>
+    </a>
+
+  </main>
+
+  <!-- ============ 08 · CLOSING ============ -->
+  <footer id="contact" class="closing">
+    <div class="wrap">
+      <p class="eyebrow">Hiring for ML or full-stack?</p>
+      <p class="closing__copy">I’m looking for full-time ML engineering and full-stack roles — remote or on-site. Send
+        me the role and the problem behind it; I usually reply within a day. <a class="cap cap--light"
+          href="https://wa.me/917827231971?text=Hi%20Vedant!%20I%20just%20saw%20your%20portfolio%20and%20would%20love%20to%20connect."
+          target="_blank" rel="noopener">Write to me</a></p>
+
+      <div class="closing__grid closing__grid--wide">
+        <div class="closing__utils">
+          <form class="signup" action="https://wa.me/917827231971" method="get" target="_blank">
+            <label for="wa-msg">Write to me on WhatsApp</label>
+            <div class="signup__row">
+              <input id="wa-msg" name="text" type="text"
+                value="Hi Vedant! I just saw your portfolio and would love to connect."
+                placeholder="Write a quick hello...">
+              <button type="submit">Send</button>
+            </div>
+          </form>
+
+          <div class="util">
+            <div>
+              <p class="label">Contact</p>
+              <p><a class="ulink" href="mailto:vedantbajpai007@gmail.com">vedantbajpai007@gmail.com</a><br>New Delhi,
+                India<br><span data-clock>IST · UTC+5:30</span></p>
+            </div>
+            <div>
+              <p class="label">Elsewhere</p>
+              <p><a class="ulink" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">GitHub</a><br><a
+                  class="ulink" href="https://www.linkedin.com/in/vedant-bajpai-671b83254/" target="_blank" rel="noopener">LinkedIn</a><br><a
+                  class="ulink" href="https://datewisenz.com/" target="_blank" rel="noopener">datewisenz.com</a><br><a
+                  class="ulink" href="https://foreseeconsultingservices.in/" target="_blank"
+                  rel="noopener">foreseeconsultingservices.in</a></p>
+            </div>
+            <div>
+              <p class="label">Education</p>
+              <p>B.Tech, Computer Science<br>Bennett University<br>2022 — 2026</p>
+            </div>
+          </div>
+
+          <p class="copyright">© <span data-year>2026</span> Vedant Bajpai. Designed &amp; built by me, in New Delhi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Background music toggle (shown after the first scroll, see js/main.js §10) -->
+  <button class="sound" type="button" data-sound aria-label="Background music" aria-pressed="false" data-state="paused">
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound__text">Sound off</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/face.js" defer></script>
+  <script src="js/about.js" defer></script>
+</body>
+
+</html>

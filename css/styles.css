@@ -48,6 +48,53 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Lenis drives the easing itself; native smooth scrolling would fight it */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.is-returning .loader {
+  display: none;
+}
+
+/* Page changes: the next page is drawn up like a sheet over the last one */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: .9s;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out .9s var(--ease-io) both;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in .9s var(--ease-io) both;
+    mix-blend-mode: normal;
+  }
+
+  @keyframes page-out {
+    to {
+      transform: translateY(-14%);
+      filter: brightness(.45);
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
 body {
   margin: 0;
   background: var(--canvas);
@@ -679,6 +726,10 @@ dt {
   background: var(--ink);
   color: var(--reverse);
   border-color: var(--reverse);
+}
+
+.gallery__intro .actions {
+  margin-top: 0;
 }
 
 .actions {
@@ -1694,6 +1745,14 @@ kbd {
   gap: 40px;
   align-items: end;
   margin-top: 120px;
+}
+
+.closing__grid--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.closing__grid--wide .closing__utils {
+  padding-left: 0;
 }
 
 .closing figcaption {

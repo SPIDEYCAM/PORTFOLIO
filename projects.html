@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Vedant Bajpai</title>
+  <meta name="description" content="Five projects by Vedant Bajpai, each with something to try: DatewiseNZ, Foresee Consulting, MetaP, remote proctoring and EEG emotion recognition.">
+  <meta name="theme-color" content="#fbf9f3">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-cat.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects — Vedant Bajpai">
+  <meta property="og:description" content="Five projects by Vedant Bajpai, each with something to try: DatewiseNZ, Foresee Consulting, MetaP, remote proctoring and EEG emotion recognition.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+  <!-- Custom cursor (desktop only, see js/main.js) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View ↗</span></div>
+
+  <nav class="nav nav--ink wrap" aria-label="Primary">
+    <a class="nav__mark" href="index.html"><img class="nav__cat" src="assets/cat_guitar_transparent.svg" alt=""
+        aria-hidden="true"><span>Vedant<br>Bajpai</span></a>
+    <div class="nav__links">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html">About</a>
+      <a href="index.html#designer">Design</a>
+      <a href="#contact">Contact</a>
+      <button class="nav__menu" aria-label="Open menu" aria-expanded="false"
+        aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Full-screen menu, opened by the two-line button (js/main.js §13) -->
+  <div class="menu" id="menu">
+    <nav class="menu__links wrap" aria-label="Menu">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html">About</a>
+      <a href="index.html#designer">Design</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ============ INDEX ============ -->
+    <header class="index wrap" data-nav-top>
+      <h1 class="index__title">Five projects, each with something to try.</h1>
+      <ol class="index__list">
+        <li><a href="#datewise">
+            <span class="index__name">Datewise<span class="slot"><img src="assets/datewisenz/datewise1.webp" alt=""></span>NZ</span>
+            <span class="index__kind">Client platform</span>
+            <span class="index__year">2026</span>
+          </a></li>
+        <li><a href="#foresee">
+            <span class="index__name">Fore<span class="slot"><img src="assets/foresee.webp" alt=""></span>see</span>
+            <span class="index__kind">Client website</span>
+            <span class="index__year">2026</span>
+          </a></li>
+        <li><a href="#metap">
+            <span class="index__name">Meta<span class="slot"><img src="assets/metap.webp" alt=""></span>P</span>
+            <span class="index__kind">Video segmentation</span>
+            <span class="index__year">2025</span>
+          </a></li>
+        <li><a href="#proctoring">
+            <span class="index__name">Remote <span class="slot"><img src="assets/about/portrait.webp" alt=""></span>proctoring</span>
+            <span class="index__kind">Computer vision</span>
+            <span class="index__year">2025</span>
+          </a></li>
+        <li><a href="#eeg">
+            <span class="index__name">EEG <span class="slot"><img src="assets/plates/eeg.svg" alt=""></span>emotion</span>
+            <span class="index__kind">Research paper</span>
+            <span class="index__year">2025</span>
+          </a></li>
+      </ol>
+    </header>
+
+    <!-- ============ SHEETS ============
+         Each project is a full-screen sheet that slides over the last (js/projects.js §1).
+         To add one: copy a sheet, give the anchor a new id, set its colours in css/pages.css. -->
+    <div class="sheets">
+
+      <span class="sheet-anchor" id="datewise"></span>
+      <article class="sheet sheet--datewise" aria-labelledby="h-datewise">
+        <div class="sheet__in wrap">
+          <div class="sheet__top">
+            <h2 class="sheet__name" id="h-datewise">Datewise<span class="hl-nz">NZ</span></h2>
+            <a class="cap cap--dark cap--go" href="https://datewisenz.com/" target="_blank" rel="noopener">Visit website <svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26" /></svg></a>
+          </div>
+
+          <div class="days" data-days>
+            <p class="days__line"><output data-days-n>10</output> working days from today in New Zealand is <output
+                class="days__out" data-days-out>…</output></p>
+            <input class="range" type="range" min="1" max="40" value="10" aria-label="Working days" data-days-range>
+            <ol class="days__strip" data-days-strip aria-hidden="true"></ol>
+            <p class="note" data-days-why>Skips weekends and national public holidays.</p>
+          </div>
+
+          <div class="sheet__foot">
+            <p class="sheet__desc">Lawyers and property people in New Zealand count contract deadlines in working days,
+              and missing one holiday moves the settlement date. I built the Next.js and TypeScript platform that does
+              the counting. The slider above knows national holidays. The real one adds regional anniversaries, LIM
+              exclusion periods and sunset clauses, then shows an audit trail of every day it skipped.</p>
+            <dl class="spec">
+            <div>
+              <dt>Role</dt>
+              <dd>Software developer, client project</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>June to July 2026, remote for Auckland</dd>
+            </div>
+            <div>
+              <dt>Built with</dt>
+              <dd>Next.js, TypeScript, React</dd>
+            </div>
+          </dl>
+          </div>
+
+          <div class="shots">
+            <img src="assets/datewisenz/datewise2.webp" width="1845" height="931" loading="lazy"
+              alt="DatewiseNZ working day calculator with property and business modes beside a calendar">
+            <img src="assets/datewisenz/datewise4.webp" width="1843" height="931" loading="lazy"
+              alt="DatewiseNZ audit trail listing each excluded weekend and holiday next to the settlement date">
+          </div>
+        </div>
+      </article>
+
+      <span class="sheet-anchor" id="foresee"></span>
+      <article class="sheet sheet--foresee" aria-labelledby="h-foresee" data-court>
+        <svg class="court" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <path d="M1180 -40 L760 940 M-40 560 L990 404" />
+        </svg>
+        <span class="ball" data-ball aria-hidden="true"></span>
+        <div class="sheet__in wrap">
+          <div class="sheet__top">
+            <h2 class="sheet__name" id="h-foresee">Foresee</h2>
+            <a class="cap cap--white cap--go" href="https://foreseeconsultingservices.in/" target="_blank" rel="noopener">Visit website <svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26" /></svg></a>
+          </div>
+          <div class="film">
+            <video data-film data-src="assets/forsee/foresee.mp4" poster="assets/foresee.webp" muted loop playsinline
+              preload="none" width="1440" height="704"
+              aria-label="Screen recording of the Foresee Consulting website"></video>
+          </div>
+          <div class="sheet__foot">
+            <p class="sheet__desc">A website for a recruiting and consulting firm. I designed and built it end to end:
+              responsive, SEO-ready, with reusable components. The tennis court comes from their homepage. <span
+                class="ball-hint">Go on, hit the ball.</span></p>
+            <dl class="spec">
+            <div>
+              <dt>Role</dt>
+              <dd>Freelance web developer, design and build</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>July to October 2026, remote</dd>
+            </div>
+            <div>
+              <dt>Delivered</dt>
+              <dd>Responsive site, reusable components, SEO structure</dd>
+            </div>
+          </dl>
+          </div>
+        </div>
+      </article>
+
+      <span class="sheet-anchor" id="metap"></span>
+      <article class="sheet sheet--metap" aria-labelledby="h-metap">
+        <div class="sheet__in wrap">
+          <div class="sheet__top">
+            <h2 class="sheet__name" id="h-metap">MetaP</h2>
+            <a class="cap cap--white cap--go" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">My GitHub <svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26" /></svg></a>
+          </div>
+          <div class="sheet__split">
+            <div class="matte" data-matte style="--cut: 62%">
+              <img src="assets/metap.webp" width="1280" height="720" loading="lazy"
+                alt="MetaP tracking people in a garden, each outlined in a different colour, from the typed prompt “people”">
+              <img class="matte__alpha" src="assets/projects/metap-matte.webp" width="1280" height="720" loading="lazy"
+                alt="The same frame as a black and white matte">
+              <span class="matte__bar" aria-hidden="true"></span>
+              <input type="range" min="0" max="100" value="62" step="0.1"
+                aria-label="Compare the tracked frame with its matte" data-matte-range>
+            </div>
+            <div class="sheet__side">
+              <p class="sheet__desc">Type “people”, and every person in the clip is masked and followed from frame to
+                frame. Drag across the picture to see what an editor gets: a matte, ready to composite.</p>
+              <p class="sheet__desc">MetaP is a desktop object tracker and compositor built on Meta’s SAM 3. I worked on
+                the tracking that carries masks across frames, the hand-off between text search and drawn boxes, and the
+                FastAPI services that run inference and export ProRes 4444 with alpha.</p>
+              <dl class="spec">
+            <div>
+              <dt>Role</dt>
+              <dd>ML engineer intern, Sketchwave Studio, sub-company of <span class="hl-hestabit">Hestabit</span></dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>September to December 2025</dd>
+            </div>
+            <div>
+              <dt>Built with</dt>
+              <dd>PyTorch, CUDA, SAM 3, FastAPI, FFmpeg, OpenCV, Next.js, Electron</dd>
+            </div>
+          </dl>
+            </div>
+          </div>
+          <p class="note">The matte was regenerated from this still for the page.</p>
+        </div>
+      </article>
+
+      <span class="sheet-anchor" id="proctoring"></span>
+      <article class="sheet sheet--proctor" aria-labelledby="h-proctor">
+        <div class="sheet__in wrap">
+          <div class="sheet__top">
+            <h2 class="sheet__name" id="h-proctor">Remote proctoring</h2>
+            <a class="cap cap--white cap--go" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">My GitHub <svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26" /></svg></a>
+          </div>
+          <div class="sheet__split sheet__split--flip">
+            <div class="sheet__side">
+              <p class="sheet__desc">This is my own face, 478 landmarks from one photo, and it looks wherever you
+                point. Pull its gaze too far off and it gets flagged. That is the idea behind the project.</p>
+              <p class="sheet__desc">The real system reads gaze and facial landmarks from video, turns them into features
+                and classifies unusual behaviour as it happens. It reached 94.6% accuracy at under 100 ms per inference,
+                evaluated on precision, recall and F1 with cross-validation.</p>
+              <dl class="spec">
+            <div>
+              <dt>Role</dt>
+              <dd>Research project</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>April 2025</dd>
+            </div>
+            <div>
+              <dt>Built with</dt>
+              <dd>Python, OpenCV, MediaPipe, scikit-learn</dd>
+            </div>
+          </dl>
+            </div>
+            <div class="gaze" data-gaze>
+              <canvas role="img" aria-label="Wireframe of Vedant’s face that turns to follow the pointer"></canvas>
+              <p class="gaze__read"><span data-gaze-state>Attentive</span><span data-gaze-num>yaw 0° pitch 0°</span></p>
+              <canvas class="gaze__trace" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <span class="sheet-anchor" id="eeg"></span>
+      <article class="sheet sheet--eeg" aria-labelledby="h-eeg" data-eeg>
+        <div class="sheet__in wrap">
+          <div class="sheet__top">
+            <h2 class="sheet__name" id="h-eeg">EEG emotion</h2>
+            <a class="cap cap--dark cap--go" href="assets/eeg%20wave/eeg%20wave%20%2B%20ontology.pdf" target="_blank" rel="noopener">Read the paper <svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26" /></svg></a>
+          </div>
+          <div class="eeg">
+            <canvas role="img" aria-label="Ten synthetic EEG channels that change with the chosen emotion"></canvas>
+            <div class="eeg__pick" role="group" aria-label="Emotion">
+              <button type="button" aria-pressed="true" data-mood="happy">Happy</button>
+              <button type="button" aria-pressed="false" data-mood="sad">Sad</button>
+              <button type="button" aria-pressed="false" data-mood="angry">Angry</button>
+              <button type="button" aria-pressed="false" data-mood="relaxed">Relaxed</button>
+            </div>
+            <p class="note">Synthetic waves, drawn to give a feel for the problem. The model was trained on real
+              recordings from DEAP.</p>
+          </div>
+          <div class="sheet__foot">
+            <p class="sheet__desc">Can a network tell how someone feels from the voltage on their scalp? I co-wrote this
+              paper on the DEAP dataset, recorded from 32 people watching 40 music videos. We took time and frequency
+              features from the signals, balanced the classes with SMOTE and trained a feed-forward network that reached
+              up to 94% across four emotions.</p>
+            <dl class="spec">
+            <div>
+              <dt>Role</dt>
+              <dd>Co-author</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>April to June 2025, Bennett University</dd>
+            </div>
+            <div>
+              <dt>Built with</dt>
+              <dd>Python, TensorFlow/Keras, NumPy, scikit-learn</dd>
+            </div>
+          </dl>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- ============ 08 · CLOSING ============ -->
+  <footer id="contact" class="closing">
+    <div class="wrap">
+      <p class="eyebrow">Hiring for ML or full-stack?</p>
+      <p class="closing__copy">I’m looking for full-time ML engineering and full-stack roles — remote or on-site. Send
+        me the role and the problem behind it; I usually reply within a day. <a class="cap cap--light"
+          href="https://wa.me/917827231971?text=Hi%20Vedant!%20I%20just%20saw%20your%20portfolio%20and%20would%20love%20to%20connect."
+          target="_blank" rel="noopener">Write to me</a></p>
+
+      <div class="closing__grid closing__grid--wide">
+        <div class="closing__utils">
+          <form class="signup" action="https://wa.me/917827231971" method="get" target="_blank">
+            <label for="wa-msg">Write to me on WhatsApp</label>
+            <div class="signup__row">
+              <input id="wa-msg" name="text" type="text"
+                value="Hi Vedant! I just saw your portfolio and would love to connect."
+                placeholder="Write a quick hello...">
+              <button type="submit">Send</button>
+            </div>
+          </form>
+
+          <div class="util">
+            <div>
+              <p class="label">Contact</p>
+              <p><a class="ulink" href="mailto:vedantbajpai007@gmail.com">vedantbajpai007@gmail.com</a><br>New Delhi,
+                India<br><span data-clock>IST · UTC+5:30</span></p>
+            </div>
+            <div>
+              <p class="label">Elsewhere</p>
+              <p><a class="ulink" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">GitHub</a><br><a
+                  class="ulink" href="https://www.linkedin.com/in/vedant-bajpai-671b83254/" target="_blank" rel="noopener">LinkedIn</a><br><a
+                  class="ulink" href="https://datewisenz.com/" target="_blank" rel="noopener">datewisenz.com</a><br><a
+                  class="ulink" href="https://foreseeconsultingservices.in/" target="_blank"
+                  rel="noopener">foreseeconsultingservices.in</a></p>
+            </div>
+            <div>
+              <p class="label">Education</p>
+              <p>B.Tech, Computer Science<br>Bennett University<br>2022 — 2026</p>
+            </div>
+          </div>
+
+          <p class="copyright">© <span data-year>2026</span> Vedant Bajpai. Designed &amp; built by me, in New Delhi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Background music toggle (shown after the first scroll, see js/main.js §10) -->
+  <button class="sound" type="button" data-sound aria-label="Background music" aria-pressed="false" data-state="paused">
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound__text">Sound off</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/face.js" defer></script>
+  <script src="js/nz-days.js" defer></script>
+  <script src="js/projects.js" defer></script>
+</body>
+
+</html>
