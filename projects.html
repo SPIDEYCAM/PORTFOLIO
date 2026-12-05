@@ -177,7 +177,7 @@
         <div class="sheet__in wrap">
           <div class="sheet__top">
             <h2 class="sheet__name" id="h-metap">MetaP</h2>
-            <a class="cap cap--white cap--go" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">My GitHub <svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26" /></svg></a>
+            <p class="note">Company project. The code is private.</p>
           </div>
           <div class="sheet__split">
             <div class="matte" data-matte style="--cut: 62%">
@@ -192,9 +192,10 @@
             <div class="sheet__side">
               <p class="sheet__desc">Type “people”, and every person in the clip is masked and followed from frame to
                 frame. Drag across the picture to see what an editor gets: a matte, ready to composite.</p>
-              <p class="sheet__desc">MetaP is a desktop object tracker and compositor built on Meta’s SAM 3. I worked on
-                the tracking that carries masks across frames, the hand-off between text search and drawn boxes, and the
-                FastAPI services that run inference and export ProRes 4444 with alpha.</p>
+              <p class="sheet__desc">At Sketchwave Studio I built MetaP, a desktop video object tracker and compositor,
+                on Meta’s SAM 3 with PyTorch and CUDA. I wired the model into the product end to end: the inference
+                services, the frame-to-frame tracking, and the export that hands editors a clean matte with alpha
+                (ProRes 4444).</p>
               <dl class="spec">
             <div>
               <dt>Role</dt>
@@ -208,6 +209,22 @@
               <dt>Built with</dt>
               <dd>PyTorch, CUDA, SAM 3, FastAPI, FFmpeg, OpenCV, Next.js, Electron</dd>
             </div>
+            <div>
+              <dt>Integrated</dt>
+              <dd>SAM 3 into the app with PyTorch and CUDA, for text-prompted object discovery and bounding-box-guided segmentation</dd>
+            </div>
+            <div>
+              <dt>Implemented</dt>
+              <dd>Mask propagation across video frames with SAM 3 masklets, so an editor selects an object once instead of frame by frame</dd>
+            </div>
+            <div>
+              <dt>Diagnosed</dt>
+              <dd>Stateful inference failures: zero-frame tracking runs, predictor lifecycle issues, and masks lost in the hand-off between text search and bounding boxes</dd>
+            </div>
+            <div>
+              <dt>Developed</dt>
+              <dd>The Python and FastAPI services that orchestrate inference, FFmpeg and OpenCV video processing, and alpha-channel mask export for the Next.js and Electron desktop app</dd>
+            </div>
           </dl>
             </div>
           </div>
@@ -220,14 +237,15 @@
         <div class="sheet__in wrap">
           <div class="sheet__top">
             <h2 class="sheet__name" id="h-proctor">Remote proctoring</h2>
-            <a class="cap cap--white cap--go" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">My GitHub <svg class="ne" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30 L30 10 M14 10 H30 V26" /></svg></a>
+            <p class="note">Company project. The code is private.</p>
           </div>
           <div class="sheet__split sheet__split--flip">
             <div class="sheet__side">
               <p class="sheet__desc">This is my own face, 478 landmarks from one photo, and it looks wherever you
                 point. Pull its gaze too far off and it gets flagged. That is the idea behind the project.</p>
-              <p class="sheet__desc">The real system reads gaze and facial landmarks from video, turns them into features
-                and classifies unusual behaviour as it happens. It reached 94.6% accuracy at under 100 ms per inference,
+              <p class="sheet__desc">At Skilofessional I developed an AI-based remote proctoring system: a webcam
+                monitor that reads a candidate’s presence and gaze from MediaPipe facial landmarks and flags unusual
+                behaviour as it happens. It reached 94.6% accuracy at under 100 ms per inference,
                 evaluated on precision, recall and F1 with cross-validation.</p>
               <dl class="spec">
             <div>
@@ -241,6 +259,22 @@
             <div>
               <dt>Built with</dt>
               <dd>Python, OpenCV, MediaPipe, scikit-learn</dd>
+            </div>
+            <div>
+              <dt>Developed</dt>
+              <dd>The webcam monitoring system in Python, OpenCV and MediaPipe, analysing candidate presence and gaze behaviour</dd>
+            </div>
+            <div>
+              <dt>Implemented</dt>
+              <dd>Face-absence, gaze-deviation and blink monitoring that raises timestamped alerts for a reviewer</dd>
+            </div>
+            <div>
+              <dt>Built</dt>
+              <dd>The frame-processing and behavioural-analysis pipeline behind remote exam supervision</dd>
+            </div>
+            <div>
+              <dt>Designed for</dt>
+              <dd>Fairness: every detection is a review signal, never proof of misconduct</dd>
             </div>
           </dl>
             </div>
