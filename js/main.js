@@ -199,6 +199,7 @@
     { label: 'ML Engineer Intern at', name: 'Sketchwave Studio' },
     { label: 'Shipped for', name: 'DatewiseNZ' },
     { label: 'Designed & built for', name: 'Foresee Consulting' },
+    { label: 'Software Intern at', name: 'Skilofessional Pvt Ltd' },
   ];
   const pLabel = document.querySelector('[data-proof-label]');
   const pName = document.querySelector('[data-proof-name]');
