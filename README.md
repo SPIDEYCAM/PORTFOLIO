@@ -13,9 +13,11 @@ Plain HTML, CSS and JavaScript. No build step, no installs.
 index.html            home: hero, selected work, proof, designer side, toolkit, footer
 about.html            portrait scan, facts, process, results
 projects.html         all projects, one working demo each
+design.html           type, spacing, motion and colour, each one playable
 css/pages.css         styles for about.html and projects.html
 js/about.js           About page scenes
 js/projects.js        Projects page demos
+js/design.js          Design page demos
 js/face.js            face landmarks of the portrait (MediaPipe output)
 js/nz-days.js         New Zealand working-day maths (self-check: node js/nz-days.js)
 css/styles.css        design tokens at the top (:root), then one block per section

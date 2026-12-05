@@ -31,7 +31,7 @@
     <div class="nav__links">
       <a href="projects.html">Projects</a>
       <a href="about.html" aria-current="page">About</a>
-      <a href="index.html#designer">Design</a>
+      <a href="design.html">Design</a>
       <a href="#contact">Contact</a>
       <button class="nav__menu" aria-label="Open menu" aria-expanded="false"
         aria-controls="menu"><span></span><span></span></button>
@@ -43,7 +43,7 @@
     <nav class="menu__links wrap" aria-label="Menu">
       <a href="projects.html">Projects</a>
       <a href="about.html" aria-current="page">About</a>
-      <a href="index.html#designer">Design</a>
+      <a href="design.html">Design</a>
       <a href="#contact">Contact</a>
       <a href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé ↗</a>
     </nav>
@@ -51,36 +51,38 @@
 
   <main>
 
-    <!-- ============ PORTRAIT SCAN ============
-         One pinned scene (js/about.js §1): the headline parts, the portrait moves into its frame, and the
-         model output for each [data-layer] phrase is drawn on the photo as the paragraph lights up. -->
-    <section class="scan" data-scan data-nav-top>
-      <div class="scan__stage">
-        <h1 class="scan__title">
-          <span class="scan__line scan__line--a"><span>Systems that see,</span></span>
-          <span class="scan__line scan__line--b"><span>interfaces that ship.</span></span>
-        </h1>
-
-        <figure class="scan__frame" data-frame>
-          <img class="scan__bg" src="assets/about/portrait.webp" width="702" height="934" alt="Portrait of Vedant Bajpai">
-          <img class="scan__cut" src="assets/about/portrait-cut.webp" width="702" height="934" alt="">
-          <canvas aria-hidden="true"></canvas>
-          <figcaption data-scan-caption>Vedant, somewhere between a notebook and a deploy.</figcaption>
-        </figure>
-
-        <div class="scan__copy">
-          <p class="intro" data-scan-text>I build <span class="hl">machine-learning systems</span> that <span
-              data-layer="box">watch,</span> <span data-layer="mesh">track</span> and <span
-              data-layer="mask">understand video</span> — and the <span class="hl" data-layer="grid">calm, fast, carefully
-              designed web products</span> that put them in people’s hands. From a <span class="hl">segmentation engine
-              in production</span> to <span class="hl">client platforms shipped across time zones</span>, I like work
-            where <span class="hl" data-layer="all">the model, the code and the look</span> are made together.</p>
-          <div class="actions">
-            <a class="cap cap--dark cap--wide" href="#contact">Let’s chat</a>
-            <a class="cap cap--outline" href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé
-              (PDF)</a>
-          </div>
+    <!-- ============ PORTRAIT ============
+         One screen. The lens (js/about.js §1) shows the photo as the vision models see it. -->
+    <section class="scan" data-lens-stage data-nav-top>
+      <h1 class="scan__title">
+        <span class="scan__line scan__line--a"><span>Systems that see,</span></span>
+        <span class="scan__line scan__line--b"><span>interfaces that ship.</span></span>
+      </h1>
+      <div class="scan__fig scan__fig--photo">
+        <img src="assets/about/portrait-cut.webp" width="702" height="934" alt="Portrait of Vedant Bajpai">
+      </div>
+      <div class="scan__lens" data-lens aria-hidden="true">
+        <div class="scan__fig">
+          <img src="assets/about/portrait-cut.webp" width="702" height="934" alt="">
+          <canvas></canvas>
         </div>
+      </div>
+      <div class="scan__note">
+        <p>Move the lens. It shows me the way vision models do: one person, 478 face landmarks.</p>
+        <button type="button" aria-pressed="false" data-lens-toggle>Show the whole scan</button>
+      </div>
+    </section>
+
+    <section class="wrap section hello">
+      <p class="intro reveal">I build <span class="hl">machine-learning systems</span> that watch, track and understand
+        video — and the <span class="hl">calm, fast, carefully designed web products</span> that put them in people’s
+        hands. From a <span class="hl">segmentation engine in production</span> to <span class="hl">client platforms
+          shipped across time zones</span>, I like work where <span class="hl">the model, the code and the look</span>
+        are made together.</p>
+      <div class="actions reveal">
+        <a class="cap cap--dark cap--wide" href="#contact">Let’s chat</a>
+        <a class="cap cap--outline" href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé
+          (PDF)</a>
       </div>
     </section>
 

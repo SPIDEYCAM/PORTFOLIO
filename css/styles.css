@@ -1152,7 +1152,8 @@ dt {
 }
 
 /* Scenes */
-.hero[data-scene="1"] {
+.hero[data-scene="1"],
+.mood[data-scene="1"] {
   --s-base: #2c3b4c;
   --s-a: #5f7f9c;
   --s-b: #9a8fb8;
@@ -1161,7 +1162,8 @@ dt {
 }
 
 /* Scene 03 — Lucent ore */
-.hero[data-scene="2"] {
+.hero[data-scene="2"],
+.mood[data-scene="2"] {
   --s-base: #2d3036;
   --s-a: #8c96a6;
   --s-b: #b89d6c;
@@ -1637,7 +1639,218 @@ dt {
 }
 
 /* ==========================================================
-   DESIGNER SIDE
+   HOME · DESIGNER SIDE
+   ========================================================== */
+.side {
+  padding: clamp(72px, 9vw, 150px) 0 clamp(64px, 7vw, 110px);
+  background: #6e1825;
+  color: #f6ecde;
+}
+
+.side__title {
+  margin: 0 0 clamp(56px, 8vw, 130px);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(56px, 13.4vw, 260px);
+  line-height: .86;
+  letter-spacing: -.05em;
+}
+
+.side__title span {
+  display: block;
+}
+
+/* "kerning" arrives badly spaced and corrects itself */
+.side__kern i {
+  display: inline-block;
+  font-style: normal;
+  transform: translateX(calc(var(--k) * 1em));
+  transition: transform 1.4s .5s var(--ease-io);
+}
+
+.side__title.is-in .side__kern i {
+  transform: none;
+}
+
+.side__title.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.side__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 48px 9vw;
+  align-items: end;
+}
+
+.side__text {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 42px);
+  line-height: 1.18;
+  letter-spacing: -.02em;
+}
+
+.side__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side__list li {
+  padding: 16px 0 18px;
+  border-top: 1px solid currentColor;
+  line-height: 1.5;
+}
+
+.side__hint {
+  margin-top: 56px;
+  font-size: 12px;
+}
+
+.side__hint kbd {
+  border-color: currentColor;
+}
+
+/* ==========================================================
+   HOME · TOOLKIT
+   Choosing a project lights the tools that built it (js/main.js §15).
+   ========================================================== */
+.kit {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 56px 5vw;
+  padding-top: calc(var(--section) * 1.2);
+}
+
+.kit__title {
+  margin: 0 0 22px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(60px, 7.6vw, 140px);
+  line-height: .88;
+  letter-spacing: -.05em;
+}
+
+.kit__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.kit__side .body {
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+.kit__pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 36px 0 18px;
+}
+
+.kit__pick button {
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.5vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  cursor: pointer;
+  transition: color .4s, transform .6s var(--ease-out);
+}
+
+.kit__pick button:hover {
+  color: #a1452f;
+}
+
+.kit__pick button[aria-pressed="true"] {
+  color: #a1452f;
+  font-style: italic;
+  transform: translateX(14px);
+}
+
+.kit__said {
+  min-height: 2.9em;
+  margin-bottom: 22px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.kit__rows {
+  margin: 0;
+}
+
+.kit__rows>div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 15px 0 17px;
+  border-top: 1px solid var(--ink);
+}
+
+.kit__rows dt {
+  font-size: 10px;
+}
+
+.kit__rows dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px .62em;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.5vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+
+.kit__rows dd span {
+  transition: opacity .5s var(--ease-out), color .5s var(--ease-out);
+}
+
+.kit.is-picked dd span {
+  opacity: .17;
+}
+
+.kit.is-picked dd span.is-used {
+  opacity: 1;
+  color: #a1452f;
+}
+
+@media (max-width: 1000px) {
+
+  .side__grid,
+  .kit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kit__pick {
+    flex-flow: row wrap;
+    gap: 2px 22px;
+  }
+
+  .kit__pick button {
+    min-height: 44px;
+  }
+
+  .kit__pick button[aria-pressed="true"] {
+    transform: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .kit__rows>div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+/* ==========================================================
+   DESIGNER SIDE (old layout, only the 06 study page uses it)
    ========================================================== */
 .designer {
   border-top: 1px solid var(--ink);
@@ -1685,7 +1898,7 @@ kbd {
 }
 
 /* ==========================================================
-   TOOLKIT
+   TOOLKIT (old layout, only the 07 study page uses it)
    ========================================================== */
 .vign {
   display: grid;

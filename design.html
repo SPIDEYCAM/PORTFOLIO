@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design — Vedant Bajpai</title>
+  <meta name="description" content="The designer side of Vedant Bajpai: kern a word, change the spacing, race an easing curve and switch the colour scene.">
+  <meta name="theme-color" content="#fbf9f3">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-cat.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design — Vedant Bajpai">
+  <meta property="og:description" content="The designer side of Vedant Bajpai: kern a word, change the spacing, race an easing curve and switch the colour scene.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+  <!-- Custom cursor (desktop only, see js/main.js) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View ↗</span></div>
+
+  <nav class="nav nav--ink wrap" aria-label="Primary">
+    <a class="nav__mark" href="index.html"><img class="nav__cat" src="assets/cat_guitar_transparent.svg" alt=""
+        aria-hidden="true"><span>Vedant<br>Bajpai</span></a>
+    <div class="nav__links">
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="design.html" aria-current="page">Design</a>
+      <a href="#contact">Contact</a>
+      <button class="nav__menu" aria-label="Open menu" aria-expanded="false"
+        aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Full-screen menu, opened by the two-line button (js/main.js §13) -->
+  <div class="menu" id="menu">
+    <nav class="menu__links wrap" aria-label="Menu">
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="design.html" aria-current="page">Design</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ============ TYPE: kern the word (js/design.js §1) ============ -->
+    <header class="kern wrap" data-nav-top>
+      <h1 class="kern__lead">An engineer who sweats the <span class="sr-only">kerning.</span></h1>
+      <div class="kern__word" data-kern role="group" aria-label="Kern the word: move each letter with the arrow keys">kerning.</div>
+      <div class="kern__foot">
+        <p class="kern__score" data-kern-score role="status">Type, set properly.</p>
+        <div class="actions">
+          <button class="cap cap--dark" type="button" data-kern-fix>Fix it for me</button>
+          <button class="cap cap--outline" type="button" data-kern-mess>Mess it up</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap section">
+      <p class="intro reveal">I care how a thing <em>feels</em> as much as how it scores — type, spacing, motion, the
+        quiet moment before a page loads.</p>
+    </section>
+
+    <!-- ============ SPACING: one unit drives every gap (js/design.js §2) ============ -->
+    <section class="wrap space" data-space aria-labelledby="h-space">
+      <div class="space__side">
+        <h2 class="design__title" id="h-space">Spacing</h2>
+        <p class="sheet__desc">Every gap on this card is a multiple of one number. Change the number and the card
+          tightens or breathes, but nothing falls out of step.</p>
+        <label class="space__label" for="unit">Base unit <output data-space-out>8 px</output></label>
+        <input class="range" id="unit" type="range" min="3" max="14" value="8" data-space-range>
+      </div>
+      <div class="space__card">
+        <i class="gap" data-x="4"></i>
+        <p class="eyebrow">Jun — Jul 2026</p>
+        <i class="gap" data-x="1"></i>
+        <p class="space__name">Datewise<span class="hl-nz">NZ</span></p>
+        <i class="gap" data-x="2"></i>
+        <p class="body">Working days, holidays and settlement dates for New Zealand legal date maths.</p>
+        <i class="gap" data-x="3"></i>
+        <span class="cap cap--dark">Visit website</span>
+        <i class="gap" data-x="4"></i>
+      </div>
+    </section>
+
+    <!-- ============ MOTION: drag the curve, race it (js/design.js §3) ============ -->
+    <section class="curve" data-curve aria-labelledby="h-curve">
+      <div class="wrap curve__in">
+        <div class="curve__side">
+          <h2 class="design__title" id="h-curve">Motion</h2>
+          <p class="sheet__desc">The last lane is the curve most of this site moves on: leaves at once, arrives gently.
+            Drag its two handles and race it against the others.</p>
+          <button class="cap cap--white" type="button" data-curve-play>Race again</button>
+        </div>
+        <div class="curve__edit">
+          <svg viewBox="-20 -50 340 400" aria-hidden="true">
+            <path class="curve__frame" d="M0 0 V300 H300" />
+            <path class="curve__arm" data-arm />
+            <path class="curve__line" data-line />
+          </svg>
+          <button class="curve__knob" type="button" data-knob="0" aria-label="First curve handle, move with arrow keys"></button>
+          <button class="curve__knob" type="button" data-knob="1" aria-label="Second curve handle, move with arrow keys"></button>
+        </div>
+        <ul class="curve__lanes">
+          <li><span>Linear</span><b data-ease="linear"></b></li>
+          <li><span>Browser default</span><b data-ease="ease"></b></li>
+          <li><span data-curve-out>Mine</span><b data-ease="mine"></b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ COLOUR: the three hero scenes (js/design.js §4) ============ -->
+    <section class="mood" data-mood data-scene="0" aria-labelledby="h-mood">
+      <div class="mood__field" aria-hidden="true">
+        <span class="blob blob--a"></span>
+        <span class="blob blob--b"></span>
+        <span class="blob blob--c"></span>
+        <span class="blob blob--d"></span>
+        <span class="blob blob--e"></span>
+      </div>
+      <div class="mood__in wrap">
+        <h2 class="design__title" id="h-mood">The quiet moment</h2>
+        <div class="mood__pick" role="group" aria-label="Colour scene">
+          <button type="button" aria-pressed="true">Ember dusk</button>
+          <button type="button" aria-pressed="false">Signal blue</button>
+          <button type="button" aria-pressed="false">Lucent ore</button>
+        </div>
+        <p class="sheet__desc">Before my home page says a word, it is only colour and grain. Five blurred shapes, four
+          hues and one base tone, mixed live by the browser.</p>
+      </div>
+    </section>
+
+    <!-- ============ WHERE IT SHOWS ============ -->
+    <section class="wrap section" aria-labelledby="h-shows">
+      <h2 class="index__title shows__title" id="h-shows">Where it shows</h2>
+      <ol class="index__list shows">
+        <li><a href="projects.html#metap">
+            <span class="index__name">Interfaces <span class="slot"><img src="assets/metap.webp" alt="" loading="lazy"></span>for models</span>
+            <span class="index__kind">For the models I train, so the output is usable, not just accurate.</span>
+          </a></li>
+        <li><a href="projects.html#foresee">
+            <span class="index__name">Client <span class="slot"><img src="assets/foresee.webp" alt="" loading="lazy"></span>sites</span>
+            <span class="index__kind">Designed and built end to end, from type scale to deploy.</span>
+          </a></li>
+        <li><a href="about.html">
+            <span class="index__name">Creative <span class="slot"><img src="assets/about/portrait.webp" alt="" loading="lazy"></span>code</span>
+            <span class="index__kind">Generative plates, motion and small interactive details, like this page.</span>
+          </a></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- ============ 08 · CLOSING ============ -->
+  <footer id="contact" class="closing">
+    <div class="wrap">
+      <p class="eyebrow">Hiring for ML or full-stack?</p>
+      <p class="closing__copy">I’m looking for full-time ML engineering and full-stack roles — remote or on-site. Send
+        me the role and the problem behind it; I usually reply within a day. <a class="cap cap--light"
+          href="https://wa.me/917827231971?text=Hi%20Vedant!%20I%20just%20saw%20your%20portfolio%20and%20would%20love%20to%20connect."
+          target="_blank" rel="noopener">Write to me</a></p>
+
+      <div class="closing__grid closing__grid--wide">
+        <div class="closing__utils">
+          <form class="signup" action="https://wa.me/917827231971" method="get" target="_blank">
+            <label for="wa-msg">Write to me on WhatsApp</label>
+            <div class="signup__row">
+              <input id="wa-msg" name="text" type="text"
+                value="Hi Vedant! I just saw your portfolio and would love to connect."
+                placeholder="Write a quick hello...">
+              <button type="submit">Send</button>
+            </div>
+          </form>
+
+          <div class="util">
+            <div>
+              <p class="label">Contact</p>
+              <p><a class="ulink" href="mailto:vedantbajpai007@gmail.com">vedantbajpai007@gmail.com</a><br>New Delhi,
+                India<br><span data-clock>IST · UTC+5:30</span></p>
+            </div>
+            <div>
+              <p class="label">Elsewhere</p>
+              <p><a class="ulink" href="https://github.com/SPIDEYCAM/" target="_blank" rel="noopener">GitHub</a><br><a
+                  class="ulink" href="https://www.linkedin.com/in/vedant-bajpai-671b83254/" target="_blank" rel="noopener">LinkedIn</a><br><a
+                  class="ulink" href="https://datewisenz.com/" target="_blank" rel="noopener">datewisenz.com</a><br><a
+                  class="ulink" href="https://foreseeconsultingservices.in/" target="_blank"
+                  rel="noopener">foreseeconsultingservices.in</a></p>
+            </div>
+            <div>
+              <p class="label">Education</p>
+              <p>B.Tech, Computer Science<br>Bennett University<br>2022 — 2026</p>
+            </div>
+          </div>
+
+          <p class="copyright">© <span data-year>2026</span> Vedant Bajpai. Designed &amp; built by me, in New Delhi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Background music toggle (shown after the first scroll, see js/main.js §10) -->
+  <button class="sound" type="button" data-sound aria-label="Background music" aria-pressed="false" data-state="paused">
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound__text">Sound off</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/design.js" defer></script>
+</body>
+
+</html>

@@ -816,4 +816,23 @@
       }
     });
   }
+
+  /* ---------- 15. Toolkit: choose a project, its tools light up (choose it again to clear) ---------- */
+  const kit = document.querySelector('[data-kit]');
+  if (kit) {
+    const picks = [...kit.querySelectorAll('[data-pick]')];
+    const tools = [...kit.querySelectorAll('[data-used]')];
+    const said = kit.querySelector('[data-kit-said]');
+    picks.forEach((btn) => btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      picks.forEach((o) => o.setAttribute('aria-pressed', String(on && o === btn)));
+      kit.classList.toggle('is-picked', on);
+      const used = tools.filter((t) => {
+        const hit = on && t.dataset.used.split(' ').includes(btn.dataset.pick);
+        t.classList.toggle('is-used', hit);
+        return hit;
+      });
+      said.textContent = on ? `${btn.textContent}: ${used.map((t) => t.textContent).join(', ')}.` : '';
+    }));
+  }
 })();

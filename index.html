@@ -68,7 +68,7 @@
       <div class="nav__links">
         <a href="projects.html">Projects</a>
         <a href="about.html">About</a>
-        <a href="#designer">Design</a>
+        <a href="design.html">Design</a>
         <a href="#contact">Contact</a>
         <button class="nav__menu" aria-label="Open menu" aria-expanded="false"
           aria-controls="menu"><span></span><span></span></button>
@@ -80,7 +80,7 @@
       <nav class="menu__links wrap" aria-label="Menu">
         <a href="projects.html">Projects</a>
         <a href="about.html">About</a>
-        <a href="#designer">Design</a>
+        <a href="design.html">Design</a>
         <a href="#contact">Contact</a>
         <a href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Résumé ↗</a>
       </nav>
@@ -290,66 +290,114 @@
     </section>
 
     <!-- ============ 06 · THE DESIGNER SIDE ============ -->
-    <section id="designer" class="wrap section designer">
-      <div class="designer__grid">
-        <div>
-          <p class="eyebrow reveal">The designer side</p>
-          <p class="intro intro--small reveal">An engineer who sweats the kerning. I care how a thing <em>feels</em> as
-            much as how it scores — type, spacing, motion, the quiet moment before a page loads.</p>
+    <section id="designer" class="side">
+      <div class="wrap">
+        <h2 class="side__title reveal" aria-label="An engineer who sweats the kerning.">
+          <span aria-hidden="true">An engineer</span>
+          <span aria-hidden="true">who sweats the</span>
+          <span class="side__kern" aria-hidden="true"><i style="--k: 0">k</i><i style="--k: 0.07">e</i><i style="--k: 0.03">r</i><i style="--k: 0.12">n</i><i style="--k: 0.08">i</i><i style="--k: 0.16">n</i><i style="--k: 0.1">g</i><i style="--k: 0.2">.</i></span>
+        </h2>
+        <div class="side__grid">
+          <div class="reveal">
+            <p class="side__text">I care how a thing <em>feels</em> as much as how it scores — type, spacing, motion, the
+              quiet moment before a page loads.</p>
+            <div class="actions">
+              <a class="cap cap--white" href="design.html">Play with the details</a>
+            </div>
+          </div>
+          <ul class="side__list reveal">
+            <li>Interfaces for the models I train — so the output is usable, not just accurate.</li>
+            <li>Client sites designed and built end to end, from type scale to deploy.</li>
+            <li>Creative code: generative plates, motion and small interactive details — like this page.</li>
+          </ul>
         </div>
-        <ul class="designer__list reveal">
-          <li><span>01</span>Interfaces for the models I train — so the output is usable, not just accurate.</li>
-          <li><span>02</span>Client sites designed and built end to end, from type scale to deploy.</li>
-          <li><span>03</span>Creative code: generative plates, motion and small interactive details — like this page.
-          </li>
-        </ul>
+        <p class="side__hint">Psst — hover the name at the top. Or press <kbd>S</kbd> up there to change the scene.</p>
       </div>
-      <p class="designer__hint reveal">Psst — hover the name at the top. Or press <kbd>S</kbd> to change the scene.</p>
     </section>
 
-    <!-- ============ 07 · TOOLKIT ============ -->
-    <section class="wrap section">
-      <div class="vign">
-        <img class="reveal" src="assets/plates/still.svg" loading="lazy"
-          alt="Still life of a sphere, a cylinder and a block on a warm grey shelf" style="aspect-ratio: 500 / 617">
-        <div class="vign__text reveal">
-          <p class="eyebrow">The toolkit</p>
-          <p class="body body--measure">Comfortable from the training loop to the deploy button. I pick the plainest
-            tool that does the job well.</p>
-          <dl class="tools">
-            <div>
-              <dt>Languages</dt>
-              <dd>Python, TypeScript, JavaScript, C++, SQL</dd>
-            </div>
-            <div>
-              <dt>ML &amp; vision</dt>
-              <dd>Deep learning, CNNs, OpenCV, MediaPipe, scikit-learn, time-series, NLP</dd>
-            </div>
-            <div>
-              <dt>Generative AI</dt>
-              <dd>LLMs, AI agents, agentic workflows, prompt engineering</dd>
-            </div>
-            <div>
-              <dt>Web</dt>
-              <dd>React, Next.js, FastAPI, REST, PostgreSQL</dd>
-            </div>
-            <div>
-              <dt>Design</dt>
-              <dd>Interface design, typography, motion, responsive systems</dd>
-            </div>
-            <div>
-              <dt>Data</dt>
-              <dd>Pandas, NumPy, Statsmodels, MNE, feature engineering, evaluation</dd>
-            </div>
-            <div>
-              <dt>Shipping</dt>
-              <dd>Git, GitHub, model deployment, real-time inference</dd>
-            </div>
-          </dl>
-          <a class="cap cap--dark" href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Download
-            résumé</a>
+    <!-- ============ 07 · TOOLKIT ============
+         data-used lists the projects each tool helped build (js/main.js §15). -->
+    <section class="wrap section kit" data-kit aria-labelledby="h-kit">
+      <div class="kit__side">
+        <h2 class="kit__title" id="h-kit">The toolkit</h2>
+        <p class="body">Comfortable from the training loop to the deploy button. Pick a project to see what it was built
+          with.</p>
+        <div class="kit__pick" role="group" aria-label="Project">
+          <button type="button" aria-pressed="false" data-pick="datewise">DatewiseNZ</button>
+          <button type="button" aria-pressed="false" data-pick="foresee">Foresee</button>
+          <button type="button" aria-pressed="false" data-pick="metap">MetaP</button>
+          <button type="button" aria-pressed="false" data-pick="proctoring">Remote proctoring</button>
+          <button type="button" aria-pressed="false" data-pick="eeg">EEG emotion</button>
+          <button type="button" aria-pressed="false" data-pick="site">This website</button>
         </div>
+        <p class="kit__said" role="status" data-kit-said></p>
+        <a class="cap cap--dark" href="assets/resume/VB_RESUME%20(1).pdf" target="_blank" rel="noopener">Download
+          résumé</a>
       </div>
+      <dl class="kit__rows">
+        <div>
+          <dt>Languages</dt>
+          <dd><span data-used="metap proctoring eeg">Python</span>
+            <span data-used="datewise">TypeScript</span>
+            <span data-used="site">JavaScript</span>
+            <span>C++</span>
+            <span>SQL</span></dd>
+        </div>
+        <div>
+          <dt>ML &amp; vision</dt>
+          <dd><span data-used="metap">PyTorch</span>
+            <span data-used="eeg">TensorFlow/Keras</span>
+            <span data-used="metap">SAM 3</span>
+            <span data-used="metap">CUDA</span>
+            <span data-used="metap proctoring">OpenCV</span>
+            <span data-used="proctoring site">MediaPipe</span>
+            <span data-used="proctoring eeg">scikit-learn</span>
+            <span data-used="eeg">Deep learning</span>
+            <span>CNNs</span>
+            <span>NLP</span>
+            <span>Time series</span></dd>
+        </div>
+        <div>
+          <dt>Generative AI</dt>
+          <dd><span>LLMs</span>
+            <span>AI agents</span>
+            <span>Agentic workflows</span>
+            <span>Prompt engineering</span></dd>
+        </div>
+        <div>
+          <dt>Web</dt>
+          <dd><span data-used="datewise">React</span>
+            <span data-used="datewise metap">Next.js</span>
+            <span data-used="metap">FastAPI</span>
+            <span data-used="metap">Electron</span>
+            <span>REST</span>
+            <span>PostgreSQL</span></dd>
+        </div>
+        <div>
+          <dt>Design</dt>
+          <dd><span data-used="datewise foresee site">Interface design</span>
+            <span data-used="foresee site">Typography</span>
+            <span data-used="site">Motion</span>
+            <span data-used="datewise foresee site">Responsive systems</span></dd>
+        </div>
+        <div>
+          <dt>Data</dt>
+          <dd><span data-used="eeg">Pandas</span>
+            <span data-used="eeg">NumPy</span>
+            <span>Statsmodels</span>
+            <span>MNE</span>
+            <span data-used="proctoring eeg">Feature engineering</span>
+            <span data-used="proctoring eeg">Evaluation</span></dd>
+        </div>
+        <div>
+          <dt>Shipping</dt>
+          <dd><span data-used="site">Git</span>
+            <span>GitHub</span>
+            <span data-used="metap">FFmpeg</span>
+            <span>Model deployment</span>
+            <span data-used="proctoring">Real-time inference</span></dd>
+        </div>
+      </dl>
     </section>
 
   </main>

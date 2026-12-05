@@ -1,159 +1,98 @@
 /* ==========================================================
-   About page: portrait scan + the process line.
-   Without GSAP or with reduced motion, both stay as plain static layouts (css/pages.css).
+   About page: portrait lens + the process line.
+   The lens works everywhere. Without GSAP or with reduced motion the process stays a plain grid (css/pages.css).
    ========================================================== */
 (() => {
   const { gsap, ScrollTrigger, FACE } = window;
-  if (!gsap || !ScrollTrigger || !FACE || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gsap.registerPlugin(ScrollTrigger);
-  const clamp = gsap.utils.clamp(0, 1);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. Portrait scan ---------- */
-  const scan = document.querySelector('[data-scan]');
-  const stage = scan.querySelector('.scan__stage');
-  const frame = scan.querySelector('[data-frame]');
-  const caption = scan.querySelector('[data-scan-caption]');
-  const canvas = frame.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const bg = frame.querySelector('.scan__bg');
-  scan.classList.add('is-live');
+  /* ---------- 1. Portrait lens: shows the photo the way the models see it, wherever you point ---------- */
+  const stage = document.querySelector('[data-lens-stage]');
+  if (stage && FACE) {
+    const lens = stage.querySelector('[data-lens]');
+    const canvas = lens.querySelector('canvas');
+    const toggle = stage.querySelector('[data-lens-toggle]');
+    const P = FACE.pts;
+    const BOX = { x: 22, y: 347, w: 657, h: 583 };           // EfficientDet's person box for this photo
 
-  // Split the paragraph into words. Words inside [data-layer] take more scroll, so each layer has time to draw.
-  const words = [];
-  const layers = {};
-  let total = 0;
-  const walker = document.createTreeWalker(scan.querySelector('[data-scan-text]'), NodeFilter.SHOW_TEXT);
-  const texts = [];
-  while (walker.nextNode()) texts.push(walker.currentNode);
-  texts.forEach((node) => {
-    const layer = node.parentElement.dataset.layer;
-    const parts = node.textContent.split(/(\s+)/).filter(Boolean).map((part) => {
-      if (!part.trim()) return document.createTextNode(' ');
-      const el = document.createElement('span');
-      el.textContent = part;
-      const weight = layer ? (layer === 'grid' || layer === 'all' ? 2 : 7) : 1;
-      words.push({ el, at: total, weight });
-      if (layer) {
-        layers[layer] ??= { from: total };
-        layers[layer].to = total + weight;
-      }
-      total += weight;
-      return el;
-    });
-    node.replaceWith(...parts);
-  });
-
-  // Mesh edges ordered outwards from the nose tip (landmark 1), so the mesh grows across the face
-  const P = FACE.pts;
-  const reach = ([a, b]) => Math.hypot((P[a][0] + P[b][0]) / 2 - P[1][0], (P[a][1] + P[b][1]) / 2 - P[1][1]);
-  const edges = [...FACE.tess].sort((a, b) => reach(a) - reach(b));
-  const features = Object.values(FACE.feat).flat();
-  const BOX = { x: 22, y: 347, w: 657, h: 583 };      // EfficientDet's person box for this photo
-
-  let unit = 1; // canvas px per photo px
-  const drawScan = ({ box, mesh, grid, soft }) => {
-    ctx.setTransform(unit, 0, 0, unit, 0, 0);
-    ctx.clearRect(0, 0, FACE.w, FACE.h);
-    const px = FACE.w / frame.offsetWidth;             // one CSS pixel, in photo units
-    if (grid > 0) {
-      const gap = 12, m = 24, cols = 6, w = (FACE.w - 2 * m - gap * (cols - 1)) / cols;
-      ctx.fillStyle = `rgba(255,255,255,${.13 * soft})`;
-      for (let i = 0; i < cols; i++) {
-        const p = clamp(grid * 2 - i / cols);
-        ctx.fillRect(m + i * (w + gap), 0, w, FACE.h * p);
-      }
-      ctx.fillStyle = `rgba(255,255,255,${.28 * soft})`;
-      for (let y = 0, i = 0; y < FACE.h; y += 31, i++) ctx.fillRect(0, y, FACE.w * clamp(grid * 3 - 1 - y / FACE.h), px * .6);
-    }
-    if (mesh > 0) {
-      ctx.strokeStyle = `rgba(255,255,255,${.55 * Math.min(1, mesh * 3)})`;
-      ctx.lineWidth = px * .6;
+    const drawScan = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), ctx = canvas.getContext('2d');
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+      const k = canvas.width / FACE.w, px = dpr / k;          // k: canvas px per photo px, px: one CSS px in photo units
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      const lines = (list, width, alpha) => {
+        ctx.lineWidth = width * px;
+        ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+        ctx.beginPath();
+        list.forEach(([a, b]) => { ctx.moveTo(P[a][0], P[a][1]); ctx.lineTo(P[b][0], P[b][1]); });
+        ctx.stroke();
+      };
+      lines(FACE.tess, .7, .55);
+      lines(Object.values(FACE.feat).flat(), 1.6, 1);
+      const { x, y, w, h } = BOX, l = 34;
+      ctx.lineWidth = 2 * px;
       ctx.beginPath();
-      for (let i = 0; i < edges.length * mesh; i++) {
-        const [a, b] = edges[i];
-        ctx.moveTo(P[a][0], P[a][1]); ctx.lineTo(P[b][0], P[b][1]);
-      }
-      ctx.stroke();
-      ctx.strokeStyle = `rgba(255,255,255,${clamp(mesh * 2 - 1)})`;
-      ctx.lineWidth = px * 1.3;
-      ctx.beginPath();
-      features.forEach(([a, b]) => { ctx.moveTo(P[a][0], P[a][1]); ctx.lineTo(P[b][0], P[b][1]); });
-      ctx.stroke();
-    }
-    if (box > 0) {
-      const { x, y, w, h } = BOX, l = 34 + (1 - box) * 60, o = (1 - box) * 40;
-      ctx.globalAlpha = box;
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = px * 2;
-      ctx.beginPath();
-      [[x - o, y - o, 1, 1], [x + w + o, y - o, -1, 1], [x - o, y + h + o, 1, -1], [x + w + o, y + h + o, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+      [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]].forEach(([cx, cy, sx, sy]) => {
         ctx.moveTo(cx + l * sx, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy + l * sy);
       });
       ctx.stroke();
-      ctx.font = `${12 * px}px "IBM Plex Mono", monospace`;
+      ctx.font = `${13 * px}px "IBM Plex Mono", monospace`;
       ctx.fillStyle = '#fff';
-      ctx.fillText('person 0.76', x, y - 12 * px);
-      ctx.globalAlpha = 1;
-    }
-  };
+      if (canvas.clientWidth < stage.clientWidth) ctx.fillText('person 0.76', x, y - 12 * px);   // off screen on phones
+    };
+    new ResizeObserver(drawScan).observe(canvas);
 
-  const CAPTIONS = {
-    none: caption.textContent,
-    box: 'Watch: EfficientDet finds a person, 0.76.',
-    mesh: 'Track: MediaPipe places 478 landmarks.',
-    mask: 'Understand: BiRefNet lifts me off the background.',
-    grid: 'Design: six columns and a baseline.',
-    all: 'Together. Real model output, on this photo.',
-  };
-  let shown = 'none';
-  const render = (progress) => {
-    const lit = progress * total;
-    words.forEach((w) => { w.el.style.opacity = (.16 + .84 * clamp((lit - w.at) / w.weight)).toFixed(3); });
-    const on = (k) => clamp((lit - layers[k].from) / (layers[k].to - layers[k].from));
-    const grid = on('grid'), all = on('all');
-    const model = (k) => Math.max(on(k) * (1 - grid), all);       // model layers step back for the grid, then all return
-    drawScan({ box: model('box'), mesh: model('mesh'), grid, soft: 1 - all * .55 });
-    bg.style.opacity = 1 - model('mask');
-    frame.style.setProperty('--plate', lit > 0 ? 1 : 0);
-    const now = ['all', 'grid', 'mask', 'mesh', 'box'].find((k) => on(k) > .15) || 'none';
-    if (now !== shown) { shown = now; caption.textContent = CAPTIONS[now]; }
-  };
+    // Everything below is in stage pixels. The lens rests on the face and drifts until someone moves it.
+    const now = { x: 0, y: 0, r: 0 }, aim = { x: 0, y: 0 };
+    let full = false, touched = 0, raf = 0, opened = reduceMotion;
+    const face = () => {
+      const s = stage.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+      return [c.left - s.left + c.width * .46, c.top - s.top + c.height * .575];
+    };
+    [now.x, now.y] = face();
+    const frame = (t) => {
+      const W = stage.clientWidth, H = stage.clientHeight;
+      if (t - touched > 3500 || !touched) {
+        const [fx, fy] = face(), sway = reduceMotion ? 0 : Math.min(W, H) * .1;
+        aim.x = fx + Math.sin(t / 1500) * sway;
+        aim.y = fy + Math.sin(t / 2100) * sway * .7;
+      }
+      const r = full ? Math.hypot(W, H) : opened ? Math.min(W * .3, H * .2) : 0;
+      const ease = reduceMotion ? 1 : .12;
+      now.x += (aim.x - now.x) * ease;
+      now.y += (aim.y - now.y) * ease;
+      now.r += (r - now.r) * (reduceMotion ? 1 : .07);
+      lens.style.clipPath = `circle(${now.r.toFixed(1)}px at ${now.x.toFixed(1)}px ${now.y.toFixed(1)}px)`;
+      raf = requestAnimationFrame(frame);
+    };
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting) raf = requestAnimationFrame(frame);
+    }).observe(stage);
+    setTimeout(() => { opened = true; }, 1300);               // after the portrait has arrived
 
-  const size = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = frame.offsetWidth * dpr;
-    canvas.height = frame.offsetHeight * dpr;
-    unit = canvas.width / FACE.w;
-  };
-  // Opening pose: cut-out centred on the stage, standing on its bottom edge
-  const pose = () => {
-    const W = stage.clientWidth, H = stage.clientHeight, fw = frame.offsetWidth, fh = frame.offsetHeight;
-    const s = Math.min(H * .7 / (fh * .63), W * 1.25 / (fw * .85));
-    return { s, x: W / 2 - (frame.offsetLeft + fw / 2) + fw * s * .02, y: H - (frame.offsetTop + fh / 2) - fh * s / 2 + 2 };
-  };
-
-  const state = { p: 0 };
-  size();
-  gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: scan, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true, onRefresh: () => { size(); render(state.p); } },
-  })
-    .fromTo(frame, { x: () => pose().x, y: () => pose().y, scale: () => pose().s }, { x: 0, y: 0, scale: 1, duration: 2, ease: 'power2.inOut' }, 0)
-    .fromTo('.scan__cut', { filter: 'grayscale(1) contrast(1.08)' }, { filter: 'grayscale(0) contrast(1)', duration: 1, ease: 'power1.in' }, 1)   // colour would tint the blended headline
-    .fromTo(frame, { '--shade': 1 }, { '--shade': 0, duration: .8 }, 1)
-    .to('.scan__line--a', { xPercent: -115, duration: 1.8, ease: 'power2.in' }, 0)
-    .to('.scan__line--b', { xPercent: 115, duration: 1.8, ease: 'power2.in' }, 0)
-    .fromTo(bg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power2.inOut' }, 1.3)
-    .fromTo(caption, { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, 2.1)
-    .fromTo('.scan__copy', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'power2.out' }, 1.6)
-    .to(state, { p: 1, duration: 7, onUpdate: () => render(state.p) }, 2.3)
-    .to({}, { duration: .3 });
-
+    const point = (e) => {
+      const s = stage.getBoundingClientRect();
+      aim.x = e.clientX - s.left; aim.y = e.clientY - s.top;
+      touched = performance.now();
+    };
+    stage.addEventListener('pointermove', point);
+    stage.addEventListener('pointerdown', point);
+    toggle.addEventListener('click', () => {
+      full = !full;
+      stage.classList.toggle('is-full', full);
+      toggle.setAttribute('aria-pressed', String(full));
+      toggle.textContent = full ? 'Back to the photo' : 'Show the whole scan';
+    });
+  }
+  if (!gsap || !ScrollTrigger || reduceMotion) return;
+  gsap.registerPlugin(ScrollTrigger);
   gsap.from('.scan__line > span', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .12, delay: .25 });
-  gsap.from('.scan__cut', { yPercent: 70, duration: 1.5, ease: 'expo.out', delay: .15 });
-  gsap.from(stage, { '--arrive': 0, duration: .8, delay: .8 });
+  gsap.from('.scan__fig--photo', { yPercent: 60, duration: 1.5, ease: 'expo.out', delay: .15 });
 
   /* ---------- 2. Process: one line, from tangle to arrow ---------- */
+  const clamp = gsap.utils.clamp(0, 1);
   const way = document.querySelector('[data-way]');
   const track = way.querySelector('[data-way-track]');
   const svg = way.querySelector('.way__line');
@@ -165,7 +104,7 @@
   const N = 1800;
   const build = () => {
     const vw = way.clientWidth, vh = way.querySelector('.way__stage').clientHeight, W = track.offsetWidth;
-    way.style.height = `${W - vw + vh}px`;
+    way.style.height = `${(W - vw) * .55 + vh}px`;             // .55: moves sideways faster than you scroll, so it never drags
     svg.setAttribute('viewBox', `0 0 ${W} ${vh}`);
     svg.style.width = `${W}px`;
     const x0 = vw * (vw > 800 ? .62 : .4), x1 = W - vw * .08, y0 = vh * .3, amp = Math.min(vh * .21, vw * .32);
