@@ -196,18 +196,8 @@ a:focus-visible>* .slot {
   padding-top: calc(var(--section) * 1.4);
 }
 
-.glance__plate {
-  grid-column: 1 / span 4;
-}
-
-.glance__plate figcaption {
-  margin-top: 12px;
-  font-size: 12px;
-  color: var(--ink-2);
-}
-
 .glance__list {
-  grid-column: 6 / -1;
+  grid-column: 1 / -1;
   margin: 0;
 }
 
@@ -371,15 +361,6 @@ a:focus-visible>* .slot {
     top: calc(90px + min(22vw, 15svh) * 1.72 + 10px);
     right: var(--side);
     width: auto;
-  }
-
-  .glance__plate,
-  .glance__list {
-    grid-column: 1 / -1;
-  }
-
-  .glance__list {
-    margin-top: 48px;
   }
 
   .glance__list>div {
