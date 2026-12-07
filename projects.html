@@ -49,6 +49,18 @@
     </nav>
   </div>
 
+<!-- Floating dock, every screen size (styles: .tabbar in css/styles.css). Copied into all four pages.
+     The sound button is driven by js/main.js §10 through [data-sound]. -->
+<nav class="tabbar" aria-label="Tabs">
+  <a href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.2 12 3.5l8.5 6.7V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/></svg></a>
+  <a href="projects.html" aria-label="Projects" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></a>
+  <a href="design.html" aria-label="Design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 4.9 4.1 8.4 9 9-4.9.6-8.4 4.1-9 9-.6-4.9-4.1-8.4-9-9 4.9-.6 8.4-4.1 9-9z"/></svg></a>
+  <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3.5 3.5 10.6l7 2.9 2.9 7zM10.5 13.5 21 3.5"/></svg></a>
+  <span class="tabbar__rule" aria-hidden="true"></span>
+  <button class="sound" type="button" data-sound aria-label="Background music" aria-pressed="false" data-state="paused"><span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__text tabbar__tip">Sound off</span></button>
+  <a href="about.html" aria-label="About"><img class="tabbar__me" src="assets/nav_bar_img/avatar.webp" alt="" width="28" height="28"></a>
+</nav>
+
   <main>
 
     <!-- ============ INDEX ============ -->
@@ -379,11 +391,6 @@
     </div>
   </footer>
 
-  <!-- Background music toggle (shown after the first scroll, see js/main.js §10) -->
-  <button class="sound" type="button" data-sound aria-label="Background music" aria-pressed="false" data-state="paused">
-    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="sound__text">Sound off</span>
-  </button>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>

@@ -12,7 +12,7 @@ Preview: `npx serve .`
 | `design.html` | Kerning game, spacing unit, easing editor, colour scenes | + `css/pages.css`, `js/design.js` |
 | `01-identity.html` … `08-closing.html` | Old one-section study copies, not linked from the site. Not kept in sync since the About page was split out | |
 
-Nav, menu and footer are copied into all four real pages. Change one, change all four.
+Nav, menu, floating dock (`.tabbar`, holds the sound button) and footer are copied into all four real pages. Change one, change all four.
 
 ## Rules
 - The project cards on the home page stay as they are (WINDOW-DECK pattern, see `WINDOW-DECK.md`). Vedant asked for this.
